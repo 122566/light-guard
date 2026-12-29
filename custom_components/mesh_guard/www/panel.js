@@ -10,7 +10,7 @@
 /* global customElements, HTMLElement */
 
 const DOMAIN = "mesh_guard";
-const PANEL_VERSION = "0.6.15";
+const PANEL_VERSION = "0.6.16";
 const CONTACT_URL = location.protocol==="file:" ?
   new URL("contact.png",document.currentScript?.src || location.href).href : "/api/mesh_guard/contact.png";
 
@@ -596,7 +596,11 @@ div.gt { cursor:default; }
 .flow .btn:active,.flow-option:active,.flow-back:active,.flow-plain:active{opacity:.72}
 .flow .inp{background:var(--card2);min-height:46px}
 .flow .notice{margin:14px 0 0}
+.hd .sub .mg-health{flex:1 1 120px;line-height:1.5}
+.hd .sub .mg-update-link{margin-left:auto;white-space:nowrap}
 .mg-update .mg-title{margin:0 0 8px}
+.mg-update .hint{margin-bottom:0;line-height:1.55}
+.mg-update .sources{margin-top:6px;font-size:13px;color:var(--text2);line-height:1.5}
 .mg-update .mg-title h3{margin:0}
 .mg-update .acts{margin-top:14px;justify-content:flex-start}
 .mg-update .acts .btn{flex:1 1 auto;min-height:44px}
@@ -908,6 +912,8 @@ class MeshGuardPanel extends HTMLElement {
     if (!this.hass) { this._bt = setTimeout(() => this._boot(), 300); return; }
     clearTimeout(this._bt);
     await this._refreshAll();
+    // 只读本机状态，管理员按下“检查更新”后才联网。
+    this._updateAction("status");
     this._subscribe();
     this._loadProfiles();
   }
@@ -1209,7 +1215,15 @@ class MeshGuardPanel extends HTMLElement {
     const parts = [`${(this._circuits || []).length} 条回路`];
     if (bad) parts.push(`${bad} 条异常`);
     if (q) parts.push(`${q} 条排队`);
-    return `<span class="ldot${bad ? " warn" : ""}"></span>米家 BLE Mesh 掉线自愈 · ${parts.join(" · ") || "运行正常"}`;
+    const dot = `<span class="ldot${bad ? " warn" : ""}"></span>`;
+    if (this._tab === "dash" && this.hass?.user?.is_admin) {
+      const u = this._updateState;
+      const label = u?.pending ? "待重启" : u?.available ? "有新版本" : "集成更新";
+      if (!bad && !q && parts.length && this._circuits?.length) parts.push("运行正常");
+      return `${dot}<span class="mg-health">${parts.join(" · ")}</span>
+        <button class="btn sm tint mg-update-link" data-act="update-open">${I.download}${label}</button>`;
+    }
+    return `${dot}米家 BLE Mesh 掉线自愈 · ${parts.join(" · ")}`;
   }
 
   _view() {
@@ -2154,17 +2168,21 @@ class MeshGuardPanel extends HTMLElement {
       `<button class="btn sm${primary ? "" : " tint"}" data-act="update-${op}" ${busy?"disabled":""}>${label}</button>`;
     const stale = u.current && u.current !== PANEL_VERSION;
     const pending = !!u.pending, ready = !!u.available;
-    const title = stale ? "更新已生效" : pending ? "重启后生效" : ready ? "发现新版本" : "集成更新";
+    const sources = u.mirrors || [];
+    const primary = sources.filter(s => s === "Gitee" || s === "GitHub");
+    const via = primary.length === 2 ? "Gitee 和 GitHub 版本一致" :
+      primary.length ? "已验证来源 · " + primary[0] : "仅获取到备用分发版本";
     const status = stale ? "请刷新页面，加载新版灯具守护。" :
       pending ? (u.restarting ? "已请求重启，HA 恢复连接后请刷新页面。" : "新版已安装。重启 HA 时，全屋自动化会短暂停止。") :
-      ready ? (u.offline ? "离线更新包已验证" : "已验证发布信息") :
+      ready ? (u.offline ? "离线更新包已验证" : "发现新版本，已验证发布签名。") :
       u.offline ? (u.latest === u.current ? "所选更新包与当前版本相同，无需安装。" : "所选更新包版本较低，已保留当前版本。") :
-      u.latest ? (u.latest === u.current ? "已是最新正式版" : "当前版本高于发布渠道的版本") :
-      "支持在线检查，也可以直接选择安装商发来的更新包。";
+      u.latest ? (u.latest === u.current ? (primary.length ? "已是最新正式版" : "暂未发现新版，可稍后再检查。") : "当前版本高于发布渠道的版本") :
+      "自动比对 Gitee 和 GitHub，优先从国内下载。HA 无法联网时可选择离线包。";
     const target = u.pending || (ready && u.latest);
     return `<div class="card mg-update">
-      <div class="mg-title"><h3>${title}</h3><span class="bd b-blue">v${esc(u.current || PANEL_VERSION)}${target ? " → v"+esc(target) : ""}</span></div>
+      <div class="mg-title"><h3>集成更新</h3><span class="bd b-blue">v${esc(u.current || PANEL_VERSION)}${target ? " → v"+esc(target) : ""}</span></div>
       <div class="hint" role="status">${esc(busy || status)}</div>
+      ${u.latest && !busy && !pending && !stale && !u.offline ? `<div class="sources">${esc(via)}</div>` : ""}
       ${ready && !pending && !busy && u.notes ? `<div class="update-notes">${esc(u.notes)}</div>` : ""}
       ${this._updateError ? `<div class="notice warn" role="alert">${esc(this._updateError)}</div>` : ""}
       <div class="acts">
@@ -2252,6 +2270,7 @@ class MeshGuardPanel extends HTMLElement {
         <div class="uw"><input class="inp" type="number" min="0" data-k="set_${k}" data-set="${k}" value="${esc(s[k] ?? "")}"><span class="unit">${unit}</span></div>
       </div>`;
     return `
+      ${this.hass?.user?.is_admin ? this._updateCard() : ""}
       <div class="card">
         <div class="mg-title"><h3>设备信息</h3><button class="btn tint sm" data-tab="poweron">灯具上电状态</button></div>
         <div class="hint">灯具守护 v${PANEL_VERSION} · HA Core ${esc(this.hass?.config?.version||"—")}</div>
@@ -2267,7 +2286,6 @@ class MeshGuardPanel extends HTMLElement {
         </div>
         <div class="hint">同一台设备删除并重装集成，设备ID不变，原授权码仍可激活。</div>
       </div>
-      ${this.hass?.user?.is_admin ? this._updateCard() : ""}
       <div class="card">
         <div class="mg-title"><h3>站点与告警</h3><button class="btn tint sm" data-act="guide-open">新手引导</button></div>
         <label class="f-lb" style="margin-top:2px">站点名称</label>
@@ -2810,6 +2828,12 @@ class MeshGuardPanel extends HTMLElement {
       "clsmgr-open": () => { this._clsMgr = true; this._render(); },
       "clsmgr-close": () => { this._clsMgr = false; this._render(); },
       "logs-reload": () => this._logsLoad(),
+      "update-open": () => {
+        this._scroll ||= {};
+        this._scroll.settings = 0;
+        this._setTab("settings");
+        this.shadowRoot.querySelector(".mg-update button")?.focus({preventScroll:true});
+      },
       "update-check": () => this._updateAction("check"),
       "update-file": () => t.closest(".mg-update").querySelector("[data-update-file]").click(),
       "update-install": () => this._updateAction("install"),

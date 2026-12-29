@@ -17,9 +17,11 @@
 
 ## 更新
 
-从 0.6.14 起，HA 管理员可打开「灯具守护 → 设置 → 集成更新」。先检查版本，再确认安装，最后选择方便中断自动化的时间重启 HA。
+HA 管理员可在灯具守护的「总览」点击「集成更新」，也可从「设置」顶部进入。点击「检查更新」，系统会比较 Gitee、GitHub 和备用分发站的签名版本。同一版本优先从 Gitee 下载，一个来源不可用时自动切换。无需登录代码仓库。
 
-当 HA 无法访问外网时，在手机或电脑上取得 [签名更新包](updates/mesh_guard-0.6.15.zip)，在集成里选择「选择离线包」，直接选中原 ZIP 文件。这个文件供集成内更新使用。旧版本没有更新入口时，请先用部署助手升级。
+确认版本和更新说明后点击「安装更新」。安装前会备份旧版，保留授权、回路和配方。请选择方便短暂停止自动化的时间，单独确认「重启 HA」。重启完成后刷新页面，核对版本号。
+
+如果 HA 无法联网，或 0.6.14、0.6.15 检查不到新版，请在手机或电脑下载 [Gitee 签名更新包](https://raw.giteeusercontent.com/apollo1018/ha-mesh-guard/raw/main/updates/mesh_guard-0.6.16.zip) 或 [GitHub 签名更新包](https://raw.githubusercontent.com/122566/light-guard/main/updates/mesh_guard-0.6.16.zip)。打开「灯具守护 → 设置 → 集成更新 → 选择离线包」，选择原 ZIP 文件，无需解压。早于 0.6.14 的版本请先用部署助手升级。
 
 - [Gitee 发布仓库](https://gitee.com/apollo1018/ha-mesh-guard)
 - [GitHub 发布仓库](https://github.com/122566/light-guard)

@@ -1,9 +1,9 @@
 {
   "format": 1,
   "domain": "mesh_guard",
-  "version": "0.6.15",
-  "notes": "更新国内发布地址。支持在线检查签名版本，也可以手动选择离线包，保留原有回路和配方。",
-  "size": 5205633,
-  "sha256": "8804c56618b8958768471adecce652908e9d974e9e47a68771908943bf58936f",
-  "signature": "+aFk+h/CIMDOQ7d8LwqrFRyuCUSnjXpE4rZ4m9HLgwpVJ/Q4nDt5ST4wn9BVnsrZLut+FE9anD9IoU/CjtFiAw=="
+  "version": "0.6.16",
+  "notes": "总览新增集成更新入口。自动比对 Gitee、GitHub 和备用分发版本，修复国内直连下载，支持签名离线包。安装后可自行选择重启时间。",
+  "size": 5208567,
+  "sha256": "c98112a51cfa6af3b9ca7c9935e82e6ae760c07f63b337a7f2f7f01683972c30",
+  "signature": "pGXa8lWj8RNjiUdEQLynGmgjObGJGrh8w5ExfAm8mbuku32TN5mg5QQz6LzAOsQp1rjJyvFrg34VwdDf8NXmCA=="
 }
