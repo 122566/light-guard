@@ -1,57 +1,16 @@
-# Pyarmor 9.2.6 (trial), 000000, 2026-10-13T15:48:54.486944
-def __pyarmor__():
-    import platform
-    import sys
-    from struct import calcsize
+from importlib import import_module
+from importlib.machinery import EXTENSION_SUFFIXES
+from platform import machine
+import sys
 
-    def format_system():
-        plat = platform.system().lower()
-        plat = ('cygwin' if plat.startswith('cygwin') else
-                'linux' if plat.startswith('linux') else
-                'freebsd' if plat.startswith(
-                    ('freebsd', 'openbsd', 'isilon onefs')) else plat)
-        if plat == 'linux':
-            if hasattr(sys, 'getandroidapilevel'):
-                plat = 'android'
-            else:
-                cname, cver = platform.libc_ver()
-                if cname == 'musl':
-                    plat = 'alpine'
-                elif cname == 'libc':
-                    plat = 'android'
-        return plat
-
-    def format_machine():
-        mach = platform.machine().lower()
-        arch_table = (
-            ('x86', ('i386', 'i486', 'i586', 'i686', 'x86')),
-            ('x86_64', ('x64', 'x86_64', 'amd64', 'intel')),
-            ('arm', ('armv5',)),
-            ('armv6', ('armv6l',)),
-            ('armv7', ('armv7l',)),
-            ('aarch32', ('aarch32',)),
-            ('aarch64', ('aarch64', 'arm64')),
-            ('ppc64le', ('ppc64le',)),
-            ('mips32el', ('mipsel', 'mips32el')),
-            ('mips64el', ('mips64el',)),
-            ('riscv64', ('riscv64',)),
-        )
-        for alias, archlist in arch_table:
-            if mach in archlist:
-                mach = alias
-                break
-        return mach
-
-    plat, mach = format_system(), format_machine()
-    if plat == 'windows' and mach == 'x86_64':
-        bitness = calcsize('P'.encode()) * 8
-        if bitness == 32:
-            mach = 'x86'
-    # mach = 'universal' if plat == 'darwin' else mach
-    name = '.'.join(['_'.join([plat, mach]), 'pyarmor_runtime'])
-    try:
-        return __import__(name, globals(), locals(), ['__pyarmor__'], level=1)
-    except ModuleNotFoundError:
-        name = '.'.join(['_'.join(['linux', mach]), 'pyarmor_runtime'])
-        return __import__(name, globals(), locals(), ['__pyarmor__'], level=1)
-__pyarmor__ = __pyarmor__().__pyarmor__
+_arch = machine().lower()
+_arch = {"amd64": "x86_64", "arm64": "aarch64"}.get(_arch, _arch)
+if sys.platform != "linux" or _arch not in ("x86_64", "aarch64"):
+    raise ImportError("灯具守护需要 64 位 Linux（x86_64 或 ARM64）")
+_abi = " ".join(EXTENSION_SUFFIXES + [getattr(sys.implementation, "_multiarch", "") or ""]).lower()
+_order = ("alpine", "linux") if "musl" in _abi else ("linux", "alpine")
+try:
+    _runtime = import_module(f".{_order[0]}_{_arch}.pyarmor_runtime", __package__)
+except (ImportError, OSError):
+    _runtime = import_module(f".{_order[1]}_{_arch}.pyarmor_runtime", __package__)
+__pyarmor__ = _runtime.__pyarmor__

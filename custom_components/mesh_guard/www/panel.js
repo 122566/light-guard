@@ -10,16 +10,19 @@
 /* global customElements, HTMLElement */
 
 const DOMAIN = "mesh_guard";
+const PANEL_VERSION = "0.6.15";
+const CONTACT_URL = location.protocol==="file:" ?
+  new URL("contact.png",document.currentScript?.src || location.href).href : "/api/mesh_guard/contact.png";
 
 /* ---------------- 主题变量 ---------------- */
 const VARS_LIGHT = `
   --bg:#f2f2f7; --card:#ffffff; --card2:#f6f6f9;
   --fill:rgba(120,120,128,.12); --fill2:rgba(120,120,128,.20);
-  --text:#1c1c1e; --text2:rgba(60,60,67,.62); --text3:rgba(60,60,67,.38);
-  --accent:#007aff; --accent-press:#0062d0; --accent-bg:rgba(0,122,255,.11);
-  --green:#34c759; --green-bg:rgba(52,199,89,.14);
-  --orange:#ff9500; --orange-bg:rgba(255,149,0,.14);
-  --red:#ff3b30; --red-bg:rgba(255,59,48,.11);
+  --text:#191b20; --text2:#565b66; --text3:#69707e;
+  --accent:#0067d9; --accent-press:#0062d0; --accent-bg:rgba(0,122,255,.11);
+  --green:#167343; --green-bg:rgba(52,199,89,.14);
+  --orange:#a85400; --orange-bg:rgba(255,149,0,.14);
+  --red:#c92f29; --red-bg:rgba(255,59,48,.11);
   --purple:#af52de; --purple-bg:rgba(175,82,222,.13);
   --gray:#8e8e93; --gray-bg:rgba(120,120,128,.15);
   --sep:rgba(60,60,67,.10); --sep2:rgba(60,60,67,.18);
@@ -30,7 +33,7 @@ const VARS_LIGHT = `
 const VARS_DARK = `
   --bg:#000000; --card:#1c1c1e; --card2:#2c2c2e;
   --fill:rgba(120,120,128,.20); --fill2:rgba(120,120,128,.30);
-  --text:#f2f2f7; --text2:rgba(235,235,245,.62); --text3:rgba(235,235,245,.36);
+  --text:#f2f2f7; --text2:#c3c5cc; --text3:#abb1bd;
   --accent:#0a84ff; --accent-press:#3b9bff; --accent-bg:rgba(10,132,255,.20);
   --green:#30d158; --green-bg:rgba(48,209,88,.16);
   --orange:#ff9f0a; --orange-bg:rgba(255,159,10,.16);
@@ -260,18 +263,6 @@ div.gt { cursor:default; }
 .ckt .urg { display:flex; align-items:center; gap:9px; margin-right:auto; min-height:36px; }
 .ckt .urg span { font-size:13px; font-weight:600; color:var(--text2); }
 
-/* 向导步骤条 */
-.steps { display:flex; align-items:center; gap:6px; margin:4px 0 18px; }
-.stp { display:flex; align-items:center; gap:7px; color:var(--text3);
-  font-size:12px; font-weight:600; white-space:nowrap; }
-.stp .n { width:24px; height:24px; border-radius:50%; background:var(--fill);
-  color:var(--text2); display:flex; align-items:center; justify-content:center;
-  font-size:12px; font-weight:700; flex-shrink:0; transition:all .18s; }
-.stp.cur { color:var(--text); }
-.stp.cur .n { background:var(--accent); color:#fff; }
-.stp.done .n { background:var(--green); color:#fff; }
-.stp .bar { width:100%; min-width:10px; height:2px; border-radius:2px; background:var(--fill); }
-@media (max-width:520px) { .stp .slbl { display:none; } }
 
 /* 选择行（向导 radio / checkbox） */
 .pick { display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px;
@@ -481,12 +472,227 @@ div.gt { cursor:default; }
 .his .hic svg { width:15px; height:15px; }
 .his .rt { text-align:right; flex-shrink:0; }
 .his .dur { font-size:12.5px; font-weight:600; color:var(--text2); }
-.his .mtag { font-size:10.5px; color:var(--text3); }
+.his .mtag { font-size:12px; color:var(--text2); }
+:host{--shadow:none;--r:16px;--nav-h:62px;overflow-wrap:anywhere}
+.app{max-width:860px}
+.hd{padding:26px 0 12px}
+.hd h1{font-size:26px;font-weight:700;margin:0}
+.hd .sub{margin:10px 0 0;font-size:14px}
+.hd-site{margin-left:auto;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo{box-shadow:none;background:var(--accent);width:34px;height:34px}
+.tabs{margin:10px 0 22px;width:100%;border-radius:12px}
+.tabs button{flex:1;min-height:40px;font-size:15px}
+.bnav button{font-size:12px;color:var(--text2)}
+.btn,.btn.sm{border-radius:11px;min-height:40px;font-size:14px}
+.btn:active{transform:none}
+.card,.stat{border:0}
+.stats{gap:1px;border-radius:var(--r);background:var(--sep);overflow:hidden}
+.stats .stat{border-radius:0}
+.stat .num{font-variant-numeric:tabular-nums;font-size:26px}
+.card .hint,.hint,.sheet .sheet-sub,.pick .pd,.stat .lbl{font-size:14px;line-height:1.55;color:var(--text2)}
+.card .acts,.ckt .ft,.mg-title,.mg-title .acts,.sheet .ft-btns{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mg-title{justify-content:space-between;margin:0 0 14px}
+.mg-title h2,.mg-title h3{margin:0}
+.mg-title small{font-size:15px;color:var(--text2);font-weight:500}
+.mg-row{margin:12px 0;padding:12px 0;border-top:1px solid var(--sep)}
+.mg-back{margin-bottom:14px}
+.mg-lesson h3{font-size:18px;margin-bottom:6px}
+.mg-lesson p{color:var(--text2);font-size:15px}
+.mg-lesson summary{color:var(--accent)}
+.mg-match{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:16px;border-radius:16px;background:var(--accent-bg)}
+.mg-match>div{min-width:120px;flex:1;overflow-wrap:anywhere}
+.mg-match small{color:var(--accent);font-size:13px;display:block;font-weight:600;margin-bottom:4px}
+.mg-match b{font-size:16px}
+.mg-lesson .ft-btns .btn{flex:1 0 auto}
+.mg-lesson .ft-btns{margin-top:8px}
+.mg-lesson .hint{overflow-wrap:anywhere}
+.mg-lesson .contact{display:block;background:white;border-radius:16px;width:210px;max-width:100%;height:auto;margin:14px auto}
+.mg-lesson .listen{color:var(--accent);display:flex;align-items:center;gap:8px;margin:20px 0 12px;font-size:14px}
+.mg-lesson .listen svg{width:18px;height:18px}
+.mg-lesson .ft-btns .btn:only-child{width:100%}
+.pick[disabled]{opacity:.75;cursor:default;background:var(--fill)}
+.pick[disabled] .box{display:none}
+.pick[disabled] .pd{color:var(--text)}
+.chip-b.xs{font-size:14px;min-height:42px;white-space:normal;text-align:left}
+.sheet .sbox{overscroll-behavior:contain;animation:none;overflow-anchor:none}
+.sheet .mask{animation:none}
+.sheet .ft-btns{position:sticky;bottom:-24px;background:var(--bg);padding:12px 0 24px;z-index:2}
+.sheet .ft-btns .btn{min-width:104px}
+.sheet input,.sheet select,.inp{font-size:16px;min-height:44px}
+.b-gray{color:var(--text2)}
+.bd{max-width:100%;white-space:normal}
+.notice,.toast{white-space:normal;overflow-wrap:anywhere}
+.toast{max-width:92%;width:max-content;border-radius:14px}
+@media(max-width:640px){
+ .app{padding-left:14px;padding-right:14px}
+ .card{padding:15px}
+ .hd{padding-top:17px}
+ .hd h1{font-size:23px}
+ .btn,.btn.sm,.chip-b.xs{min-height:44px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .stats .stat{padding:13px 4px;text-align:center}
+ .stats .stat .ic{margin:auto;width:29px;height:29px}
+ .stats .stat .num{font-size:22px;margin-top:7px}
+ .stats .stat .lbl{font-size:12px}
+ .mg-title h2{font-size:20px}
+ .sheet .sbox{max-height:90dvh;padding-inline:15px}
+ .sheet .ft-btns{bottom:calc(-22px - env(safe-area-inset-bottom));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .sheet .ft-btns .btn{padding-inline:10px}
+ .sheet .sbox{background:var(--card2)}
+ .sheet .ft-btns{background:var(--card2)}
+ .sheet .inp{background:var(--card)}
+ .ckt .ft .acts{flex-wrap:wrap}
+}
+/* 引导和现场操作共用的导航、正文、操作栏。只有正文滚动。 */
+.sheet .sbox.flow{
+ --pad:clamp(18px,5vw,28px);--link:var(--accent);--primary:#0065d6;
+ background:var(--card);padding:0;display:flex;flex-direction:column;
+ max-width:526px;max-height:90vh;max-height:90dvh;overflow:hidden;
+}
+.sheet .sbox.flow-wide{max-width:600px}
+.flow-top,.flow-footer{flex:none;padding-inline:var(--pad)}
+.flow-top{padding-top:10px}
+.flow-nav,.flow-stage,.flow-back,.flow-alt,.flow-title,.flow-option{
+ display:flex;align-items:center
+}
+.flow-nav,.flow-alt{justify-content:space-between;gap:10px}
+.flow-back,.flow-plain,.flow-option{
+ background:none;border:0;cursor:pointer;color:var(--link);font-size:15px;
+ font-weight:550;min-height:44px;line-height:1.45;padding:6px 0
+}
+.flow-back,.flow-plain{display:inline-flex;align-items:center;gap:5px}
+.flow-back{margin-left:-6px;gap:1px;font-size:16px;min-width:56px}
+.flow-back svg{width:22px;height:22px;transform:rotate(180deg)}
+.flow-back.exit svg{transform:none;width:18px;height:18px;margin:0 5px}
+.flow-back:disabled,.flow-plain:disabled{cursor:default;opacity:.5}
+.flow-stage{color:var(--text2);font-size:14px;font-weight:550;gap:10px}
+.flow-stage b{font-size:14px;color:var(--link);font-weight:600;font-variant-numeric:tabular-nums}
+.flow-progress{display:flex;gap:5px;margin-top:5px}
+.flow-progress i{height:3px;background:var(--fill2);border-radius:4px;flex:1}
+.flow-progress .on{background:var(--accent)}
+.flow-main{min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;padding:22px var(--pad) 6px;scroll-padding-block:12px}
+.flow h2[tabindex="-1"]:focus{outline:none}
+.flow-main{scrollbar-width:thin;scrollbar-color:var(--sep2) transparent}
+.flow-main .directions span,.flow-main .tip{text-wrap:pretty}
+.flow-main .directions strong{white-space:nowrap}
+.flow .flow-nav .flow-back,.flow-stage,.flow .flow-plain{white-space:nowrap}
+.flow .flow-nav,.flow .flow-alt{flex-wrap:wrap}
+.flow .flow-main>.flow-review .li:last-child{border-bottom:0}
+.flow-title{gap:12px;margin:0 0 17px}
+.flow-title .mark{flex:none;width:42px;height:42px;display:grid;place-items:center;background:var(--accent-bg);color:var(--link);border-radius:13px}
+.flow-title .mark svg{width:25px;height:25px}
+.flow-title .mark.good{background:var(--green-bg);color:var(--green)}
+.sheet .flow h2{font-size:clamp(20px,4.8vw,23px);line-height:1.35;letter-spacing:-.3px;font-weight:700;margin:0}
+.flow .directions{list-style:none;margin:0;padding:0;display:grid;gap:11px;counter-reset:instruction}
+.directions li{display:flex;align-items:flex-start;gap:11px;counter-increment:instruction;font-size:15px;line-height:1.64}
+.directions li:before{content:counter(instruction);flex-shrink:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;margin-top:1px;background:var(--fill);color:var(--text2)}
+.directions strong{font-weight:650}
+.flow .tip{font-size:14px;line-height:1.6;color:var(--text2);margin:14px 0 0}
+.flow .btn{transition:none;white-space:normal;line-height:1.4;min-height:46px;padding:10px 14px;text-align:center;font-size:15px;border-radius:13px;max-width:100%}
+.flow a{text-decoration:none}
+.flow a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.flow .btn:not(.gray):not(.tint):not(.red){background:var(--primary)}
+.flow .btn.tint{color:var(--link)}
+.flow .btn:active,.flow-option:active,.flow-back:active,.flow-plain:active{opacity:.72}
+.flow .inp{background:var(--card2);min-height:46px}
+.flow .notice{margin:14px 0 0}
+.mg-update .mg-title{margin:0 0 8px}
+.mg-update .mg-title h3{margin:0}
+.mg-update .acts{margin-top:14px;justify-content:flex-start}
+.mg-update .acts .btn{flex:1 1 auto;min-height:44px}
+.mg-update .update-notes{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin-top:10px}
+.mg-update .notice{margin:10px 0 0;overflow-wrap:anywhere}
+.mg-update input[hidden]{display:none}
+.mg-find{position:relative;display:flex;align-items:center;margin:0 0 13px}
+.mg-find>.inp{padding-inline:38px 42px;min-width:0;background:var(--card)}
+.mg-find>.inp:focus-visible{outline:none}
+.mg-find>.inp::-webkit-search-cancel-button{-webkit-appearance:none}
+.mg-find>svg{position:absolute;left:12px;width:18px;height:18px;color:var(--text2);pointer-events:none}
+.mg-find button{position:absolute;right:0;width:42px;height:44px;display:grid;place-items:center;
+ border:0;background:none;cursor:pointer;color:var(--text2);border-radius:12px}
+.mg-find button svg{width:20px;height:20px;padding:2px;background:var(--fill2);border-radius:50%}
+.mg-find input:placeholder-shown+button{visibility:hidden}
+.flow .mg-find{position:sticky;top:0;z-index:2;background:var(--card);padding:5px 0 7px;margin:-5px 0 1px}
+.flow .mg-find>.inp{background:var(--card2)}
+.flow .mg-find>.inp:focus{background:var(--card)}
+.mg-results{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:32px}
+.mg-results .hint{margin:0 auto 0 0}
+.mg-results .flow-plain{font-size:14px;min-height:40px;padding:0}
+.mg-no-results{text-align:center;padding:28px 8px;color:var(--text2);font-size:15px}
+.mg-selected{max-width:45%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
+@media(min-height:421px){
+ .sheet .sbox.flow.mg-choosing{height:min(740px,90vh);height:min(740px,90dvh)}
+ .mg-choosing .flow-main{flex:1;scroll-padding-top:64px}
+}
+@media(max-height:420px){.flow .mg-find{position:relative}}
+.flow .flow-cta{display:flex;width:100%;margin:18px 0 0}
+.flow .flow-cta svg,.flow-option svg,.flow-plain svg{width:18px;height:18px;flex:none}
+.flow-option{gap:10px;text-align:left;width:100%;padding:12px 15px;border-radius:13px;background:var(--fill);justify-content:space-between}
+.flow-links{display:grid;margin-top:16px;gap:7px}
+.flow-footer{padding-top:14px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.flow-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.flow-actions .btn{flex:1 1 auto;padding-inline:12px}
+.flow-actions.equal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow-actions.equal .btn{font-size:15px;padding-inline:6px}
+.flow-alt{border-top:1px solid var(--sep);margin-top:17px;padding-top:7px;margin-bottom:-9px}
+.flow-alt .muted{color:var(--text2)}
+.flow-alt .flow-plain:only-child{margin:auto}
+.flow-plain .arr{margin-left:-5px}
+.flow-plain .arr svg{width:16px}
+.flow .question{color:var(--text2);font-weight:500;font-size:14px;margin:0 0 10px}
+.flow .flow-device{color:var(--text2);font-size:14px;line-height:1.5;margin:6px 0 15px}
+.flow .flow-review{background:var(--card2);margin:14px 0 0;padding:10px 16px}
+.flow .mg-match{margin-top:14px}
+.flow .mg-match small{color:var(--link)}
+.flow .flow-main>.hint:first-child{margin:0 0 10px}
+.flow .flow-main p{margin:10px 0 0;line-height:1.65}
+.flow .flow-main p+.hint{margin-top:10px}
+.flow .flow-main h3{margin:14px 0 0}
+.flow [data-k="recipeName"]{margin-bottom:1px}
+@media(hover:hover){
+ .flow .btn:not(.gray):not(.tint):not(.red):hover{background:#0057bf}
+ .flow-option:hover{background:var(--fill2)}
+ .flow-plain:hover,.flow-back:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-color-scheme:dark){:host(:not([theme="light"])) .flow{--link:#77baff}}
+:host([theme="dark"]) .flow{--link:#77baff}
+@media(max-width:360px){
+ .flow .flow-actions.equal .btn{font-size:14px;padding-inline:4px}
+ .flow-alt .flow-plain{font-size:14px}
+ .flow .flow-title{gap:9px;margin-bottom:14px}
+ .flow-main{padding-top:16px}
+ .flow-stage{gap:7px}
+ .flow-footer{padding-top:10px}
+}
+@media(max-height:625px){
+ .flow .flow-title{margin-bottom:12px}
+ .flow .flow-main{padding-top:15px}
+ .flow .directions{gap:7px}
+ .flow .flow-footer{padding-top:10px}
+ .flow .flow-alt{margin-top:12px}
+}
+@media(max-height:540px){
+ .sheet:has(.flow){padding-block:4px}
+ .sheet .sbox.flow{max-height:96vh;max-height:96dvh}
+ .flow .flow-top{padding-top:2px}
+ .flow .flow-main{padding-top:12px}
+ .flow .flow-progress{margin-top:0}
+ .flow .flow-footer{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ .flow .flow-alt{margin-top:8px;padding-top:2px;margin-bottom:-8px}
+}
+@media(max-height:420px){
+ .sheet .sbox.flow{display:block;overflow-y:auto}
+ .flow .flow-main{overflow:visible}
+ .flow .flow-top{position:sticky;z-index:3;top:0;background:var(--card);padding-bottom:5px}
+}
 `;
 
 /* ---------------- 图标（内联 SVG，stroke 风格统一） ---------------- */
 const _s = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I = {
+  house: _s('<path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/>'),
+  download: _s('<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>'),
+  external: _s('<path d="M6 18 18 6M7 6h11v11"/>'),
   dash: _s('<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="12" width="7.5" height="9" rx="2"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="2"/>'),
   dev: _s('<path d="M9 2v3M15 2v3M9 19v3M15 19v3M5 9H2M5 15H2M22 9h-3M22 15h-3"/><rect x="6" y="6" width="12" height="12" rx="2.5"/>'),
   link: _s('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
@@ -530,10 +736,8 @@ const I = {
 /* ---------------- 常量 ---------------- */
 const TABS = [
   ["dash", "总览", "总览", I.dash],
-  ["devices", "设备识别", "识别", I.dev],
-  ["circuits", "接线映射", "映射", I.link],
-  ["poweron", "上电状态", "上电", I.bolt],
-  ["profiles", "配方库", "配方", I.book],
+  ["circuits", "回路", "回路", I.link],
+  ["profiles", "配方库", "配方库", I.book],
   ["settings", "设置", "设置", I.gear],
 ];
 
@@ -555,7 +759,7 @@ const CLASS_IC = {
   curtain: "ic-orange", sensor: "ic-green", tv: "ic-gray", speaker: "ic-purple",
   ac: "ic-blue", appliance: "ic-gray", ignore: "ic-gray",
 };
-const METHOD_LABEL = { direct: "直断法", select: "模式切换法", number: "参数法" };
+
 const GU_MODES = [
   ["follow", "跟随单回路", "默认"],
   ["on", "全部开启", "掉线立即修复"],
@@ -580,12 +784,49 @@ const POWER_MODES = [
   ["来电开灯", "复电即点亮"],
   ["来电关灯", "复电保持熄灭"],
 ];
-const WIZ_STEPS = ["选开关", "选按键", "选灯具", "命名保存"];
+
 
 /* ---------------- 工具 ---------------- */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const splitWin = (w) => { const p = String(w || "").split("-"); return [p[0] || "13:00", p[1] || "14:00"]; };
+
+// 名称可按顺序跳字。编号要连续，避免搜 41 时误选 401 或实体编号碰巧相同的另一盏灯。
+const foldSearch = value => String(value ?? "").normalize("NFKC").toLowerCase();
+const compactSearch = value => foldSearch(value).replace(/[\s_.·－\-/]+/g, "");
+function makeSearch(value, numbersFromNames = false) {
+  const query = foldSearch(value).trim();
+  if (!query) return null;
+  const terms = query.split(/\s+/).map(t => {
+    const term = compactSearch(t) || t;
+    return {term, parts:term.match(/\d+|\D/gu), numeric:/^\d+$/.test(term)};
+  });
+  return (...devices) => {
+    const names = [], details = [];
+    for (const d of devices) {
+      if (!d) continue;
+      const room = compactSearch(d.area_name), name = compactSearch(d.name);
+      names.push(!room || name.startsWith(room) ? name : room + " " + name);
+      for (const v of [d.model, d.model_id, d.manufacturer, d.light_entity, d.relay_entity])
+        if (v) details.push(compactSearch(v));
+      for (const b of d.buttons || []) if (b.relay) details.push(compactSearch(b.relay));
+    }
+    return terms.every(({term, parts, numeric}) => {
+      if (names.some(s => s.includes(term))) return true;
+      if (numeric && numbersFromNames) return false;
+      if (details.some(s => s.includes(term))) return true;
+      return names.some(s => {
+        let at = 0;
+        for (const part of parts) {
+          const i = s.indexOf(part, at);
+          if (i < 0) return false;
+          at = i + part.length;
+        }
+        return true;
+      });
+    });
+  };
+}
 
 /* ================= 组件 ================= */
 class MeshGuardPanel extends HTMLElement {
@@ -599,6 +840,7 @@ class MeshGuardPanel extends HTMLElement {
     this._settings = null;
     this._scanning = false;
     this._search = "";
+    this._circuitQuery = "";
     this._collapsed = {};
     this._pmode = "断电记忆";
     this._pResults = null;
@@ -624,6 +866,7 @@ class MeshGuardPanel extends HTMLElement {
     this._cf = null;         // 确认框
     this._toast = null;      // {msg, kind}
     this._setDraft = {};     // 设置页未保存草稿
+    this._guide=null;this._offered=false;
     this._wins = null;       // 时间窗草稿
     this._unsub = null;
     this._fade = false;
@@ -634,18 +877,34 @@ class MeshGuardPanel extends HTMLElement {
       this.attachShadow({ mode: "open" });
       this.shadowRoot.addEventListener("click", (e) => this._onClick(e));
       this.shadowRoot.addEventListener("input", (e) => this._onInput(e));
+      this.shadowRoot.addEventListener("compositionend", e => {
+        if (e.target.matches(".mg-find input")) this._updateFind(e.target);
+      });
       this.shadowRoot.addEventListener("change", (e) => this._onChange(e));
+      this.shadowRoot.addEventListener("keydown",e=>{
+        if(e.key!=="Escape"||e.defaultPrevented||e.isComposing||e.repeat)return;
+        if (e.target.matches(".mg-find input") && e.target.value) {
+          e.preventDefault();e.stopPropagation();
+          this._clearFind(e.target);
+          return;
+        }
+        const back=this.shadowRoot.querySelector("#mg-overlays > :last-child .flow-back");
+        if(back&&!back.disabled){
+          e.preventDefault();e.stopPropagation();back.click();
+        }
+      });
     }
     this._render();
     this._boot();
   }
   disconnectedCallback() {
     if (this._elt) { clearInterval(this._elt); this._elt = null; }
-    if (this._unsub) { try { this._unsub(); } catch (_) {} }
+    clearTimeout(this._bt);
+    if (this._unsub) { try { this._unsub(); } catch (_) {} this._unsub=null; }
   }
 
   async _boot() {
-    if (this._scheduler) return;
+    if (!this.isConnected)return;
     if (!this.hass) { this._bt = setTimeout(() => this._boot(), 300); return; }
     clearTimeout(this._bt);
     await this._refreshAll();
@@ -657,6 +916,28 @@ class MeshGuardPanel extends HTMLElement {
 
   async _refreshAll() {
     await Promise.all([this._loadStatus(), this._loadCircuits(), this._loadSettings()]);
+    if(!this._offered&&this._settings&&!this._connectError){
+      this._offered=true;
+      // HA 的内嵌面板可能位于 about:blank，部署助手的选择在外层 HA 路由中。
+      let page=window;
+      try{
+        const parent=window.parent;
+        if(parent!==window&&/^\/mesh-guard\/?$/.test(parent.location.pathname))page=parent;
+      }catch{/* 跨域嵌入时只使用当前页面 */}
+      const address=new URL(page.location.href), setup=address.searchParams.get("setup");
+      let seen=false;
+      try{seen=!!localStorage.getItem(this._guideKey())}catch{}
+      if(setup==="later"||setup==="xiaomi"){
+        address.searchParams.delete("setup");
+        try{page.history.replaceState(page.history.state,"",address.href)}catch{}
+      }
+      if(setup==="later"){
+        try{localStorage.setItem(this._guideKey(),"later")}catch{}
+      }else if(!this._wiz&&!this._learn&&this._tab==="dash"&&
+               (setup==="xiaomi"||(!seen&&this._circuits?.length===0))){
+        this._startGuide();
+      }
+    }
     this._render();
   }
   async _loadStatus() {
@@ -664,9 +945,10 @@ class MeshGuardPanel extends HTMLElement {
       const r = await this._call({ type: `${DOMAIN}/status` });
       this._scheduler = r.scheduler; this._history = r.history || [];
       if (r.circuits) this._circuits = r.circuits;
-      if (r.xiaomi_missing !== undefined) this._xiaomiMissing = !!r.xiaomi_missing;
+      this._syncXiaomi(r);
       this._syncTasks(r.tasks || []);
-    } catch (e) { console.warn("mesh_guard status:", e); }
+      this._connectError="";
+    } catch(e){this._connectError="灯具守护连接失败。若刚升级 HA，请联系安装商并提供 Core 版本 "+(this.hass?.config?.version||"")+"。"+(e.message||"")}
   }
   async _loadCircuits() {
     try {
@@ -680,15 +962,16 @@ class MeshGuardPanel extends HTMLElement {
       this._settings = await this._call({ type: `${DOMAIN}/get_settings` });
       if (!this._wins) this._wins = [...(this._settings.repair_windows || [])];
       this._customClasses = Array.isArray(this._settings.custom_classes) ? this._settings.custom_classes : [];
-      if (this._settings.xiaomi_missing !== undefined) this._xiaomiMissing = !!this._settings.xiaomi_missing;
+      this._syncXiaomi(this._settings);
     } catch (e) { console.warn("mesh_guard settings:", e); }
   }
   async _loadProfiles() {
     try {
       const r = await this._call({ type: `${DOMAIN}/profiles_list` });
+      this._legacy=r.legacy_models||[];
       this._profiles = { switch: r.switch_profiles || {}, lamp: r.lamp_profiles || {} };
       this._render();
-    } catch (e) { console.warn("mesh_guard profiles:", e); }
+    } catch (e) { this._profileError=true;this._render(); }
   }
 
   /* ---------------- 后台任务（verify/probe） ---------------- */
@@ -741,12 +1024,13 @@ class MeshGuardPanel extends HTMLElement {
   }
   async _scan(silent) {
     if (this._scanning) return;
-    this._scanning = true; if (!silent) this._render(); else this._render();
+    this._scanning = true; if (!silent) this._render();
     try {
       const r = await this._call({ type: `${DOMAIN}/scan` });
       this._devices = r.devices || []; this._scanMeta = r.meta || null;
     } catch (e) { this._toastMsg("扫描失败：" + (e.message || e), "err"); }
-    this._scanning = false; this._render();
+    if(this._wiz?.step===3)this._refreshMatch();
+    this._scanning = false; if(!silent||this._tab!=="devices")this._render();
   }
 
   _subscribe() {
@@ -754,6 +1038,9 @@ class MeshGuardPanel extends HTMLElement {
       this.hass.connection.subscribeMessage(
         (ev) => {
           if (!ev) return;
+          this._syncXiaomi(ev);
+          if(ev.circuits)this._circuits=ev.circuits;
+          if(ev.history)this._history=ev.history;
           if (ev.scheduler) { this._scheduler = ev.scheduler; }
           if (ev.tasks) this._syncTasks(ev.tasks);
           this._maybeRender();
@@ -766,7 +1053,7 @@ class MeshGuardPanel extends HTMLElement {
   _toastMsg(msg, kind) {
     // 纯 DOM 挂载/更新 toast，不触发整页重绘（消灭闪烁）
     clearTimeout(this._tt);
-    let el = this.shadowRoot.querySelector(":scope > .toast");
+    let el = this.shadowRoot.querySelector(".toast");
     if (!el) { el = document.createElement("div"); this.shadowRoot.appendChild(el); }
     el.className = `toast ${kind || ""}`;
     el.innerHTML = `${kind === "ok" ? I.check : kind === "err" ? I.alert : ""}${esc(msg)}`;
@@ -776,7 +1063,7 @@ class MeshGuardPanel extends HTMLElement {
   _maybeRender() {
     // 弹层（向导/配方/分类管理/确认框/流水）打开期间，推送仅静默更新数据；
     // 弹层关闭时各 close 路径会立即 _render，自然应用最新数据。
-    if (this._wiz || this._prof || this._learn || this._test || this._clsMgr || this._cf || this._log || this._resetAsk) { this._dirty = true; return; }
+    if (this._guide || this._wiz || this._prof || this._learn || this._test || this._clsMgr || this._cf || this._log || this._resetAsk) { this._dirty = true; return; }
     this._render();
   }
 
@@ -794,12 +1081,16 @@ class MeshGuardPanel extends HTMLElement {
 
   _setTab(t) {
     if (t === this._tab) return;
-    this._tab = t;
-    this._fade = true;
+    this.shadowRoot.querySelector(".toast")?.remove();
+    this._scroll ||= {};
+    this._scroll[this._tab]=window.scrollY;
+    this._tab=t;
+    this._nextScroll=this._scroll[t]||0;
     if (t === "devices" && !this._devices && !this._scanning) this._scan();
     if (t === "circuits" && !this._devices && !this._scanning) this._scan(true);
     if (t === "poweron" && !this._lamps && !this._lampsLoading) this._loadLamps();
-    if (t === "profiles" && !this._profiles) this._loadProfiles();
+    if (t === "profiles") this._loadProfiles();
+    if (t === "settings") this._updateAction("status");
     this._render();
   }
 
@@ -818,45 +1109,96 @@ class MeshGuardPanel extends HTMLElement {
   /* ================= 渲染 ================= */
   _render() {
     if (!this.shadowRoot) return;
-    // 重绘前记录焦点，绘后恢复（避免推送刷新打断输入）
-    const ae = this.shadowRoot.activeElement;
-    const fk = ae && ae.dataset && ae.dataset.k ? ae.dataset.k : null;
-    const sel = fk && ae.setSelectionRange ? [ae.selectionStart, ae.selectionEnd] : null;
-
-    const fade = this._fade; this._fade = false;
-    const site = (this._settings && this._settings.site_name) || "";
-    this.shadowRoot.innerHTML = `
-      <style>${CSS}</style>
-      <div class="app">
-        <header class="hd">
-          <div class="hd-top">
-            <div class="logo">${I.shield}</div>
-            ${site ? `<span class="hd-site">${esc(site)}</span>` : ""}
-          </div>
-          <h1>灯具守护</h1>
-          <div class="sub">${this._subLine()}</div>
-        </header>
-        <nav class="tabs">${TABS.map(([id, lb]) =>
-          `<button data-tab="${id}" class="${this._tab === id ? "on" : ""}">${lb}</button>`).join("")}
-        </nav>
-        <main class="view${fade ? " fade" : ""}">${this._view()}</main>
-      </div>
-      <nav class="bnav">${TABS.map(([id, , slb, icon]) =>
-        `<button data-tab="${id}" class="${this._tab === id ? "on" : ""}">${icon}<span>${slb}</span></button>`).join("")}
-      </nav>
-      ${this._wiz ? this._wizardSheet() : ""}
-      ${this._log ? this._logSheet() : ""}
-      ${this._clsMgr ? this._clsMgrSheet() : ""}
-      ${this._prof ? this._profSheet() : ""}
-      ${this._learn ? this._learnSheet() : ""}
-      ${this._test ? this._testSheet() : ""}
-      ${this._resetAsk ? this._resetSheet() : ""}
-      ${this._cf ? this._cfSheet() : ""}`;
-
-    if (fk) {
-      const el = this.shadowRoot.querySelector(`[data-k="${fk}"]`);
-      if (el) { el.focus(); if (sel) { try { el.setSelectionRange(sel[0], sel[1]); } catch (_) {} } }
+    const root=this.shadowRoot;
+    if(!this._built){
+      root.innerHTML=`<style>${CSS}</style><div class="app">
+        <header class="hd"><div class="hd-top"><div class="logo">${I.shield}</div><h1>灯具守护</h1><span class="hd-site"></span></div><div class="sub"></div></header>
+        <nav class="tabs">${TABS.map(([id,lb])=>`<button data-tab="${id}">${lb}</button>`).join("")}</nav>
+        <main class="view"></main></div><nav class="bnav">${TABS.map(([id,,slb,icon])=>`<button data-tab="${id}">${icon}<span>${slb}</span></button>`).join("")}</nav>
+        <div id="mg-overlays"></div>`;
+      this._built=true;
     }
+    const site=root.querySelector(".hd-site");
+    site.textContent=this._settings?.site_name||"";site.hidden=!site.textContent;
+    const tab=({devices:"circuits",poweron:"settings"})[this._tab]||this._tab;
+    for(const n of root.querySelectorAll("nav [data-tab]")) n.classList.toggle("on",n.dataset.tab===tab);
+    const patch=(el,html)=>{
+      if(el._markup===html)return;
+      const tpl=document.createElement("template");tpl.innerHTML=html;
+      this._syncNodes(el,tpl.content);el._markup=html;
+    };
+    const before=window.scrollY;
+    patch(root.querySelector(".sub"),this._subLine());
+    const back=this._tab==="devices"?'<button class="btn tint sm mg-back" data-tab="circuits">‹ 供电回路</button>':this._tab==="poweron"?'<button class="btn tint sm mg-back" data-tab="settings">‹ 设置</button>':"";
+    const alerts=(this._scheduler?.pending||[]).map(eid=>`<div class="notice err"><div>请检查供电和原模式 · ${esc(this._circuits?.find(c=>c.relay_entity===eid)?.name||eid)}
+       <button class="btn sm gray" data-act="ack" data-id="${esc(eid)}">人工恢复后核对</button></div></div>`).join("");
+    const old=(this._circuits||[]).filter(c=>!c.configured&&!c.profile_id);
+    const migration=old.length&&["dash","circuits"].includes(tab)?`<div class="notice warn">${I.alert}<div>${old.length} 条旧回路正在仅监测。旧版配方已存档，请逐路匹配并验证配方以恢复自动修复。</div></div>`:"";
+    const err=this._connectError?`<div class="notice err">${esc(this._connectError)}<button class="btn gray sm" data-act="retry-connect">重试</button></div>`:"";
+    const main=root.querySelector(".view");
+    const conflicts=Object.entries(this._scheduler?.conflicts||{}).map(([eid,names])=>`<div class="notice err">重复接线已暂停 · ${esc(this._lampName(eid))} 同时出现在 ${esc(names.join("、"))}，请编辑回路，只保留实际接线。</div>`).join("");
+    patch(main,back+err+conflicts+alerts+migration+this._view());
+    const overlays=root.querySelector("#mg-overlays");
+    const layers=[["guide",this._guide&&this._guideSheet(),this._guide?.mi!=null?"mi"+this._guide.mi:this._guide?.step],["wiz",this._wiz&&this._wizardSheet(),this._wiz?.step],["log",this._log&&this._logSheet()],
+      ["class",this._clsMgr&&this._clsMgrSheet()],["profile",this._prof&&this._profSheet()],
+      ["learn",this._learn&&this._learnSheet(),this._learn?.step],["reset",this._resetAsk&&this._resetSheet()],["confirm",this._cf&&this._cfSheet()]];
+    let opener;
+    for(const [id,html,step] of layers){
+      let el=overlays.querySelector("#mg-"+id);
+      if(!html){
+        if(el){
+          if(el._opener?.isConnected)opener=el._opener;
+          el.remove();
+        }
+        continue;
+      }
+      if(!el){
+        el=document.createElement("div");el.id="mg-"+id;
+        if(["guide","wiz","learn"].includes(id))el._opener=root.activeElement;
+        overlays.append(el);
+      }
+      el._positions ||= {};
+      const scroller=()=>{
+        const body=el.querySelector(".flow-main");
+        return body&&getComputedStyle(body).overflowY!=="visible"?body:el.querySelector(".sbox");
+      };
+      const moved=el._step!==step;
+      if(el._step!==undefined)el._positions[el._step]=scroller()?.scrollTop||0;
+      const y=el._positions[step]||0;
+      patch(el,html);el._step=step;
+      const box=scroller();if(box&&box.scrollTop!==y)box.scrollTop=y;
+      if(moved&&["guide","wiz","learn"].includes(id))el.querySelector("h2")?.focus({preventScroll:true});
+      const alert=el.querySelector('.flow-main [role="alert"]');
+      if(alert&&box&&alert.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom)
+        box.scrollTop+=alert.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom+8;
+    }
+    const modal=overlays.lastElementChild;
+    for(const el of [...overlays.children,root.querySelector(".app"),root.querySelector(".bnav")])el.inert=!!modal&&el!==modal;
+    if(opener?.isConnected&&!opener.closest("[inert]"))opener.focus({preventScroll:true});
+    if(window.scrollY!==before||this._nextScroll!=null) window.scrollTo(0,this._nextScroll??before);
+    this._nextScroll=null;
+  }
+
+  _syncNodes(parent,desired){
+    // 保留未变化的节点、焦点、文本选择和面板滚动容器。
+    const next=[...desired.childNodes];
+    next.forEach((node,i)=>{
+      const old=parent.childNodes[i];
+      if(!old){parent.append(node);return}
+      if(old.nodeName!==node.nodeName||old.namespaceURI!==node.namespaceURI){old.replaceWith(node);return}
+      if(old.nodeType!==1){if(old.nodeValue!==node.nodeValue)old.nodeValue=node.nodeValue;return}
+      if(old.isEqualNode(node))return;
+      for(const a of [...old.attributes])if(!node.hasAttribute(a.name)&&a.name!=="open")old.removeAttribute(a.name);
+      for(const a of node.attributes)if(old.getAttribute(a.name)!==a.value)old.setAttribute(a.name,a.value);
+      if(old.tagName==="INPUT"&&old!==this.shadowRoot.activeElement){
+        if(old.type==="checkbox")old.checked=node.checked;
+        else if(old.value!==node.value)old.value=node.value;
+      }
+      const value=node.tagName==="SELECT"?node.value:null;
+      this._syncNodes(old,node);
+      if(value!==null)old.value=value;
+    });
+    while(parent.childNodes.length>next.length)parent.lastChild.remove();
   }
 
   _subLine() {
@@ -881,9 +1223,33 @@ class MeshGuardPanel extends HTMLElement {
     }
   }
 
+  _syncXiaomi(r) {
+    if(r.xiaomi_missing===undefined)return;
+    const before=this._xiaomiMissing;
+    this._xiaomiMissing=!!r.xiaomi_missing;
+    this._miState=r.xiaomi_state||(this._xiaomiMissing?"not_configured":"connected");
+    if(before!==this._xiaomiMissing){
+      this._devices=null;
+      if(!this._xiaomiMissing){
+        const g=this._guide;
+        if(g?.mi!=null){
+          g.mi=null;g.step=g.step===4?4:0;g.error="";g.path=[];
+          this._render();
+        }else if(g){
+          // 米家在后台连接成功后，返回时不再重复引导登录。
+          const first=g.path.findIndex(p=>p.mi!=null);
+          if(first>=0)g.path=[{mi:null,step:0},...g.path.slice(first).filter(p=>p.mi==null)];
+        }
+        if(["devices","circuits"].includes(this._tab)&&!this._scanning)this._scan();
+      }
+    }
+  }
   _xmBanner() {
     if (!this._xiaomiMissing) return "";
-    return `<div class="notice err" style="font-weight:600">${I.alert}<div>未检测到 Xiaomi Home 集成：可能已被删除或设备列表未更新，请到 设置→设备与服务 重新安装/登录 Xiaomi Home，恢复后此提示自动消失。</div></div>`;
+    const reconnect=this._miState==="unavailable"||this._circuits?.length>0;
+    return `<div class="notice ${reconnect?"warn":""}">${I.link}<div><b>${reconnect?"米家连接待恢复":"灯具守护已激活"}</b>
+      <div style="margin:5px 0 10px">${reconnect?"请检查米家集成的登录和加载状态。设备控制与自动修复已暂停。":"接入 Xiaomi Home 后，即可识别灯具、添加回路。也可以先设置群通知。"}</div>
+      <button class="btn tint sm" data-act="guide-open">${reconnect?"检查米家连接":"接入 Xiaomi Home"}</button></div></div>`;
   }
 
   _skeleton() {
@@ -953,7 +1319,7 @@ class MeshGuardPanel extends HTMLElement {
         <div class="card empty">
           <div class="eic">${I.link}</div>
           <h4>还没有供电回路</h4>
-          <p>前往「接线映射」，把灯具指派给控制它供电的开关按键，守护才能生效。</p>
+          <p>前往「回路」，把灯具指派给控制它供电的开关按键，守护才能生效。</p>
           <button class="btn" data-act="goto-circuits">${I.plus} 去建回路</button>
         </div>`}`;
   }
@@ -988,31 +1354,36 @@ class MeshGuardPanel extends HTMLElement {
     </div>`;
   }
 
-  _methodBadge(model) {
-    const p = (this._profiles?.switch || {})[model];
-    if (!p) return [`未探型`, "b-gray", ""];
-    const bd = { direct: "b-green", select: "b-purple", number: "b-orange" }[p.method] || "b-blue";
-    return [METHOD_LABEL[p.method] || p.method, bd, p.note || ""];
+  _methodBadge(c) {
+    const p=this._profiles?.switch[c.profile_id];
+    if (!p) return ["仅监测","b-gray",c.configured?"":"旧回路，请确认配方"];
+    return [p.alias,"b-blue","已验证"];
   }
 
   _circuitCard(c, state, ctx) {
+    const pending=this._scheduler?.pending?.includes(c.relay_entity);
+    if(pending)state="failed";
     const [lb, badge, pulse] = STATE_META[state || "ok"] || STATE_META.ok;
     const lampNames = (c.lights || []).map((le) => this._lampName(le));
-    const rt = this._runningTask(c.id);
-    const rtBadge = rt ? `<span class="bd b-blue pulse"><span class="d"></span>${rt.kind === "verify" ? "验证中" : "探型中"}&nbsp;<span data-el="${rt.id}">-:--</span></span>` : "";
-    const rtStop = rt ? `<button class="btn sm red" data-act="task-stop" data-id="${rt.id}">${I.x} 停止</button>` : "";
-    const [mLb, mBd, mNote] = this._methodBadge(c.switch_model);
+    const [mLb, mBd, mNote] = this._methodBadge(c);
     const gu = (this._scheduler || {}).global_urgent || "follow";
     const forced = gu !== "follow";
     const urgOn = forced ? gu === "on" : !!c.urgent;
-    const urgSwitch = `<label class="urg">
+    const urgSwitch = !c.profile_id?"":`<label class="urg">
         <span class="sw"><input type="checkbox" data-urgent="${esc(c.id)}" ${urgOn ? "checked" : ""} ${forced ? "disabled" : ""}><i></i></span>
         <span>随时修复${forced ? "<em>由全局设置控制</em>" : ""}</span>
       </label>`;
     const methodRow = `<div style="display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap">
         <span class="bd ${mBd}" style="font-size:11px;padding:3px 9px">${esc(mLb)}</span>
-        ${mNote ? `<span style="color:var(--text3);font-size:11.5px">${esc(mNote)}</span>` : ""}
+        ${mNote ? `<span style="color:var(--text2);font-size:13px">${esc(mNote)}</span>` : ""}
+        ${state==="repairing"?`<div class="hint" role="status">${esc(this._scheduler?.progress?.[c.id]||"准备修复")}</div>`:""}
       </div>`;
+    const actions=pending?`<button class="btn sm red" data-act="ack" data-id="${esc(c.relay_entity)}">检查供电和模式</button>`:
+      state==="repairing"?`<button class="btn sm red" data-act="repair-cancel" data-id="${esc(c.id)}">停止修复</button>`:
+      `${c.profile_id?`<button class="btn sm tint" data-act="repair" data-id="${esc(c.id)}">${I.wrench} 立即修复</button>`:""}
+       <button class="btn sm gray" data-act="bind" data-id="${esc(c.id)}">${c.profile_id?"查看配方":"匹配配方"}</button>
+       <button class="btn sm gray" data-act="edit" data-id="${esc(c.id)}">编辑</button>
+       ${ctx==="map"?`<button class="btn sm red" data-act="del" data-id="${esc(c.id)}">删除</button>`:""}`;
     let card;
     if (ctx === "dash") {
       card = `<div class="card ckt">
@@ -1020,17 +1391,13 @@ class MeshGuardPanel extends HTMLElement {
           <div class="cic">${I.link}</div>
           <div class="main" style="flex:1;min-width:0">
             <div class="nm">${esc(c.name)}</div>
-            <div class="meta">${(c.lights || []).length} 个灯具 · ${esc(c.relay_entity || "")}</div>
+            <div class="meta">${(c.lights || []).length} 盏灯 · 第 ${esc(c.button)} 键</div>
             ${methodRow}
           </div>
           <span class="bd ${badge}${pulse ? " pulse" : ""}"><span class="d"></span>${lb}</span>
         </div>
         <div class="acts" style="justify-content:flex-start;margin-top:12px">
-          ${rtBadge}${rtStop}
-          ${state === "repairing" ? `<button class="btn sm red" data-act="repair-cancel" data-id="${esc(c.id)}">${I.x} 取消修复</button>` : ""}
-          <button class="btn sm" data-act="repair" data-id="${esc(c.id)}" ${state === "repairing" || rt ? "disabled" : ""}>${I.wrench} 立即修复</button>
-          <button class="btn sm tint" data-act="verify" data-id="${esc(c.id)}" ${rt ? "disabled" : ""}>${I.pulse} 验证通断</button>
-          <button class="btn sm gray" data-act="edit" data-id="${esc(c.id)}">${I.edit} 编辑</button>
+          ${actions}
         </div>
       </div>`;
     } else {
@@ -1039,7 +1406,7 @@ class MeshGuardPanel extends HTMLElement {
           <div class="cic">${I.link}</div>
           <div class="main" style="flex:1;min-width:0">
             <div class="nm">${esc(c.name)}</div>
-            <div class="meta">${esc(c.switch_model || "")} · 按键${c.button ?? "-"} · <span class="mono">${esc(c.relay_entity || "")}</span></div>
+            <div class="meta">${esc(this._devices?.find(d=>d.device_id===c.device_id)?.name||c.switch_model||"")} · 第 ${c.button ?? "-"} 键</div>
             ${methodRow}
           </div>
           <span class="bd ${badge}${pulse ? " pulse" : ""}"><span class="d"></span>${lb}</span>
@@ -1048,53 +1415,12 @@ class MeshGuardPanel extends HTMLElement {
         <div class="ft">
           ${urgSwitch}
           <div class="acts">
-            ${rtBadge}${rtStop}
-            <button class="btn sm tint" data-act="verify" data-id="${esc(c.id)}" ${rt ? "disabled" : ""}>${I.pulse} 验证通断</button>
-            <button class="btn sm tint" data-act="probe" data-id="${esc(c.id)}" ${rt ? "disabled" : ""}>${I.wand} 探型</button>
-            <button class="btn sm gray" data-act="edit" data-id="${esc(c.id)}">${I.edit} 编辑</button>
-            <button class="btn sm red" data-act="del" data-id="${esc(c.id)}">${I.trash}</button>
+            ${actions}
           </div>
         </div>
       </div>`;
     }
-    return card + this._taskCard(c);
-  }
-
-  _taskCard(c) {
-    const d = this._doneCards[c.id];
-    if (!d) return "";
-    const r = d.result || {};
-    const close = `<button class="btn gray sm" data-act="dcard" data-id="${esc(c.id)}">关闭</button>`;
-    let inner;
-    if (d.status === "stopped") {
-      inner = `<div class="vd" style="background:var(--gray-bg)">
-        <div class="vh" style="color:var(--gray)">${I.minus}已手动停止</div>
-        <div class="vm">${esc(r.msg || "继电器与模式已自动恢复")}</div></div>
-        <div class="acts" style="justify-content:flex-end">${close}</div>`;
-    } else if (d.status === "error") {
-      inner = `<div class="vd warn">
-        <div class="vh">${I.alert}任务出错</div>
-        <div class="vm">${esc(r.msg || "未知错误")}</div></div>
-        <div class="acts" style="justify-content:flex-end">${close}</div>`;
-    } else if (d.kind === "verify") {
-      const good = r.ok && r.verdict === "success";
-      inner = `<div class="vd ${good ? "ok" : "warn"}">
-        <div class="vh">${good ? I.okc : I.alert}${good ? "验证通过：映射与直断均有效" : "断电后灯具未失联"}
-          <span class="vel">耗时 ${Math.round(r.elapsed || 0)}s</span></div>
-        <div class="vm">${esc(r.msg || "")}</div></div>
-        <div class="acts" style="justify-content:flex-end">
-          ${good ? "" : `<button class="btn sm" data-act="probe" data-id="${esc(c.id)}">${I.wand} 自动探型</button>`}${close}
-        </div>`;
-    } else {
-      inner = `<div class="vd ${r.ok ? "ok" : "warn"}">
-        <div class="vh">${r.ok ? I.okc : I.alert}${r.ok ? `探型完成：习得【${METHOD_LABEL[r.method] || r.method}】` : "自动探型未成功"}</div>
-        ${r.ok ? "" : `<div class="vm">建议使用「学习模式」或联系支持。</div>`}</div>
-        ${(r.steps || []).length ? `<div class="card" style="box-shadow:none;background:var(--card2);margin:0 0 10px;padding:6px 14px">
-          ${r.steps.map((s, i) => `<div class="logline"><span class="ln">${i + 1}</span><span>${esc(s)}</span></div>`).join("")}
-        </div>` : ""}
-        <div class="acts" style="justify-content:flex-end">${close}</div>`;
-    }
-    return `<div class="card" style="padding:14px 16px">${inner}</div>`;
+    return card;
   }
 
   _lampName(le) {
@@ -1155,14 +1481,14 @@ class MeshGuardPanel extends HTMLElement {
   }
 
   _matchDev(d, q, f) {
-    if (q && !`${d.name} ${d.model} ${d.manufacturer} ${d.area_name || ""}`.toLowerCase().includes(q)) return false;
+    if (q && !q(d)) return false;
     if (f === "all") return true;
     if (f === "other") return OTHER_CLASSES.includes(d.classification) || !CLASS_LABEL[d.classification];
     return d.classification === f;
   }
 
   _devGroups() {
-    const q = this._search.trim().toLowerCase();
+    const q = makeSearch(this._search);
     if (!q && this._clsFilter === "all" && !(this._devices || []).length) {
       let diag = "";
       const m = this._scanMeta;
@@ -1226,14 +1552,46 @@ class MeshGuardPanel extends HTMLElement {
   }
 
   /* ---------------- 接线映射 ---------------- */
+  _findField(key, label, hint, value) {
+    return `<div class="mg-find">${I.search}
+      <input class="inp" type="search" data-k="${key}" autocomplete="off" autocapitalize="off" spellcheck="false"
+        aria-label="${label}" placeholder="${hint}" value="${esc(value)}">
+      <button type="button" data-act="clear-find" aria-label="清空${label}">${I.x}</button>
+    </div>`;
+  }
+
+  _circuitResults() {
+    const match = makeSearch(this._circuitQuery, true);
+    let rows = this._circuits;
+    if (match) {
+      const byId = new Map(), byLight = new Map();
+      for (const d of this._devices || []) {
+        byId.set(d.device_id, d);
+        if (d.light_entity) byLight.set(d.light_entity, d);
+      }
+      rows = rows.filter(c => {
+        const sw = byId.get(c.device_id);
+        const lights = (c.lights || []).map(id => byLight.get(id) || {name:id});
+        return match({name:c.name, model:c.switch_model, relay_entity:c.relay_entity},
+          {name:sw?.name, area_name:sw?.area_name, model:sw?.model, model_id:sw?.model_id, manufacturer:sw?.manufacturer},
+          ...lights);
+      });
+    }
+    if (!rows.length) return '<div class="card mg-no-results" role="status">没有匹配的回路，试试开关名或灯具编号</div>';
+    const states = this._scheduler?.states || {};
+    return (match ? `<div class="hint" style="margin-bottom:8px" role="status">找到 ${rows.length} 条回路</div>` : "") +
+      rows.map(c => this._circuitCard(c, states[c.id], "map")).join("");
+  }
+
   _vCircuits() {
     if (!this._circuits) return this._skeleton();
     const circuits = this._circuits;
-    const states = (this._scheduler || {}).states || {};
     const gu = (this._scheduler || {}).global_urgent || "follow";
     return `
       ${this._xmBanner()}
-      <div class="notice">${I.info}<div>把灯具指派给「控制它供电的开关按键」形成回路。建好后请用「验证通断」现场确认接线关系，守护才会准确断电修复。</div></div>
+      <div class="mg-title"><h2>供电回路 <small>${circuits.length}</small></h2>
+        <div class="acts"><button class="btn tint sm" data-tab="devices">设备识别</button>
+        <button class="btn sm" data-act="new">${I.plus} 新建回路</button></div></div>
       <div class="card">
         <h3>随时修复（全局）</h3>
         <div class="seg">
@@ -1241,14 +1599,15 @@ class MeshGuardPanel extends HTMLElement {
         </div>
         <div class="hint">全局设置优先于各回路下方的「随时修复」开关。</div>
       </div>
-      ${circuits.map((c) => this._circuitCard(c, states[c.id], "map")).join("")}
-      ${!circuits.length ? `
+      ${circuits.length ? `
+        ${this._findField("circuitQuery","搜索回路","搜索回路、开关或灯具",this._circuitQuery)}
+        <div data-find-results>${this._circuitResults()}</div>` : `
         <div class="card empty">
           <div class="eic">${I.bulb}</div>
           <h4>从第一条回路开始</h4>
           <p>例如：玄关射灯 1、玄关射灯 2 →「玄关四开 · 按键 1」。向导会带你四步完成。</p>
-        </div>` : ""}
-      <button class="btn block" data-act="new">${I.plus} 新建回路</button>`;
+        </div>`}
+      `;
   }
 
   /* ---------------- 上电状态 ---------------- */
@@ -1391,197 +1750,77 @@ class MeshGuardPanel extends HTMLElement {
 
   /* ---------------- 配方库 ---------------- */
   _vProfiles() {
-    if (!this._profiles) return this._skeleton();
-    const sw = this._profiles.switch || {};
-    const lamp = this._profiles.lamp || {};
-    const methods = [
-      ["direct", "直断法", "不断模式，直接 断 → 等 → 通。适用于无线模式下继电器仍响应的开关。"],
-      ["select", "模式切换法", "切无线 → 切普通 → 断 → 等 → 通 → 还原无线。适用于直断无效的 select 型开关。"],
-      ["number", "参数法", "写普通魔数 → 断 → 等 → 通 → 写回无线魔数（回读校验）。适用于 select 仅显示、写参数才生效的开关。"],
-    ];
-    const rows = (obj, scope) => Object.keys(obj).sort().map((model) => {
-      const p = obj[model];
-      const [lb, bd] = scope === "switch"
-        ? [METHOD_LABEL[p.method] || p.method || "未知", { direct: "b-green", select: "b-purple", number: "b-orange" }[p.method] || "b-gray"]
-        : ["上电属性", "b-blue"];
-      let params = "";
-      if (scope === "switch") {
-        if (p.method === "select") params = `普通:${p.normal_option ?? "-"} / 无线:${p.wireless_option ?? "-"}`;
-        else if (p.method === "number") params = p.byte_index
-          ? `字节法 普通:0x${(p.normal_byte ?? 0).toString(16)} / 无线:0x${(p.wireless_byte ?? 0).toString(16)} · 键字节:${esc(JSON.stringify(p.byte_index))}`
-          : `魔数 ${p.normal_value ?? "-"} ↔ ${p.wireless_value ?? "-"}`;
-        else params = "无需参数";
-      } else {
-        params = `关键词:${p.entity_keyword ?? "-"} · 断电记忆=${p.modes?.["断电记忆"] ?? "-"} · 开灯=${p.modes?.["来电开灯"] ?? "-"} · 关灯=${p.modes?.["来电关灯"] ?? "-"}`;
-      }
-      return `<div class="prow">
-        <div class="pm">
-          <div class="pmodel mono">${esc(model)}${p.alias ? ` <span class="bd b-blue" style="margin-left:4px">${esc(p.alias)}</span>` : ""}${p.tested ? ` <span class="bd ${p.tested_ok ? "b-green" : "b-gray"}" style="margin-left:4px">🔊${p.tested_ok ? "通过" : "未过"} ${esc(p.tested)}</span>` : ""}</div>
-          ${p.note ? `<div class="pnote">${esc(p.note)}</div>` : ""}
-          <div class="pparams">${esc(params)}</div>
-        </div>
-        <span class="bd ${bd}" style="flex-shrink:0;margin-top:2px">${esc(lb)}</span>
-        <div class="acts">
-          ${scope === "switch" ? `<button class="btn tint sm" data-act="prof-test" data-id="${esc(model)}" title="走到开关旁听继电器咔嗒声验证配方">${I.pulse} 测试</button>` : ""}
-          <button class="btn gray sm" data-act="prof-edit" data-scope="${scope}" data-id="${esc(model)}">${I.edit}</button>
-          <button class="btn red sm" data-act="prof-del" data-scope="${scope}" data-id="${esc(model)}">${I.trash}</button>
-        </div>
-      </div>`;
-    }).join("");
-    return `
-      <div class="card">
-        <h3>恢复方法说明</h3>
-        ${methods.map(([m, lb, flow]) => `<div class="mrow">
-          <span class="bd ${({ direct: "b-green", select: "b-purple", number: "b-orange" })[m]} mb">${lb}</span>
-          <span class="mf">${flow}</span>
-        </div>`).join("")}
-        <div class="hint">同型号开关建的回路会自动继承这里的配方；现场「自动探型」习得的方法也会入库并注明来源回路。</div>
-      </div>
-      <div class="gt" as="div"><span>开关配方</span><span class="cnt">${Object.keys(sw).length}</span>
-        <span style="margin-left:auto"><button class="btn tint sm" data-act="learn-open">${I.wand} 配方向导</button><button class="btn tint sm" data-act="prof-new" data-scope="switch">${I.plus} 新增配方</button></span>
-      </div>
-      <div class="card" style="padding-top:6px;padding-bottom:6px">
-        ${Object.keys(sw).length ? rows(sw, "switch") : `<div class="empty" style="padding:24px 12px"><p style="margin:0">暂无开关配方</p></div>`}
-      </div>
-      <div class="gt" as="div"><span>灯具配方</span><span class="cnt">${Object.keys(lamp).length}</span>
-        <span style="margin-left:auto"><button class="btn tint sm" data-act="prof-new" data-scope="lamp">${I.plus} 新增配方</button></span>
-      </div>
-      <div class="card" style="padding-top:6px;padding-bottom:6px">
-        ${Object.keys(lamp).length ? rows(lamp, "lamp") : `<div class="empty" style="padding:24px 12px"><p style="margin:0">暂无灯具配方</p></div>`}
-      </div>`;
+    if (!this._profiles) return this._profileError?`<div class="notice err">配方加载失败 <button class="btn gray sm" data-act="reload-profiles">再试一次</button></div>`:this._skeleton();
+    const profiles = Object.entries(this._profiles.switch);
+    return `<div class="mg-title"><h2>配方库 <small>${profiles.length}</small></h2>
+      <button class="btn" data-act="learn-open">${I.plus} 添加配方</button></div>
+      ${profiles.length ? profiles.map(([id,p]) => {
+        const used = (this._circuits||[]).filter(c=>c.profile_id===id);
+        const desc=[p.manufacturer,p.model_id||p.model].filter(v=>v&&v!==p.alias);
+        return `<section class="card"><div class="mg-title"><h3>${esc(p.alias)}</h3><span class="bd b-green">听声通过</span></div>
+          <div class="hint">${desc.length?esc(desc.join(" "))+" · ":""}已验证 ${Object.keys(p.verified||{}).length} 个按键</div>
+          <div class="mg-row">${used.length?esc(used.map(c=>c.name).join("、")):"尚未绑定回路"}</div>
+          <div class="acts"><button class="btn sm tint" data-tab="circuits">管理回路</button>
+          <button class="btn sm gray" data-act="rename-recipe" data-id="${id}">改名</button>
+          <button class="btn sm red" data-act="delete-recipe" data-id="${id}" ${used.length?"disabled":""}>删除</button></div></section>`
+      }).join("") : `<div class="card empty"><div class="eic">${I.book}</div><h4>还没有现场配方</h4>
+      <p>选一个开关，记录日常和普通两种模式。切回原模式后听声验证，即可保存到本户。</p></div>`}
+      ${this._legacy?.length?`<details class="card"><summary>旧版配方存档 · ${this._legacy.length}</summary><p class="hint">旧版混有预装条目，已保留原始记录。请现场学习后再选择启用。</p>${this._legacy.map(esc).join("、")}</details>`:""}`;
   }
 
-  _openProf(scope, model) {
-    const exist = model ? (this._profiles?.[scope] || {})[model] : null;
-    this._prof = {
-      scope, editModel: model || null,
-      model: model || "", method: exist?.method || "direct",
-      alias: exist?.alias ?? "",
-      normal_option: exist?.normal_option ?? "", wireless_option: exist?.wireless_option ?? "",
-      normal_value: exist?.normal_value ?? "", wireless_value: exist?.wireless_value ?? "",
-      byte_index: exist?.byte_index ? JSON.stringify(exist.byte_index) : "",
-      normal_byte: exist?.normal_byte ?? "", wireless_byte: exist?.wireless_byte ?? "",
-      entity_keyword: exist?.entity_keyword || "",
-      m1: exist?.modes?.["断电记忆"] ?? "", m2: exist?.modes?.["来电开灯"] ?? "", m3: exist?.modes?.["来电关灯"] ?? "",
-      note: exist?.note || "",
-    };
-    this._render();
+  async _match(d,b,preferred) {
+    const result=await this._work({op:"match",device:d.device_id,relay:b.relay,profile_id:preferred||undefined});
+    return result.matches[0]||null;
   }
 
-  _profSheet() {
-    const p = this._prof;
-    const isSw = p.scope === "switch";
-    const fld = (k, lb, ph, type = "text") => `
-      <label class="f-lb">${lb}</label>
-      <input class="inp" type="${type}" data-prof="${k}" value="${esc(p[k])}" placeholder="${esc(ph || "")}">`;
-    let body = "";
-    if (isSw) {
-      body = `
-        ${fld("model", "开关型号", "如 090615.switch.aikw3")}
-        ${fld("alias", "商品名（可选，方便区分）", "如 玄关八开P1")}
-        <label class="f-lb">恢复方法</label>
-        <div class="seg">
-          ${[["direct", "直断法"], ["select", "模式切换法"], ["number", "参数法"]].map(([m, lb]) =>
-            `<button data-profmethod="${m}" class="${p.method === m ? "on" : ""}">${lb}</button>`).join("")}
-        </div>
-        ${p.method === "select" ? fld("normal_option", "普通选项", "如 有线和无线开关") + fld("wireless_option", "无线选项", "如 无线开关") : ""}
-        ${p.method === "number" ? fld("normal_value", "普通魔数（十进制，可选）", "如 83918848", "number") + fld("wireless_value", "无线魔数（十进制，可选）", "如 1426096128", "number") + fld("byte_index", "键字节位图（JSON，共享参数用，可选）", '如 {"1":0,"2":1}') + fld("normal_byte", "普通字节值 0-255（可选）", "如 0", "number") + fld("wireless_byte", "无线字节值 0-255（可选）", "如 35", "number") + `<div class="hint">共享打包参数型开关（如 zidt 八开 1-4 键共用 switch_one_th_mode）填字节三件套；独立参数型（如 ZM 四键）填两个魔数。</div>` : ""}
-        ${p.method === "direct" ? `<div class="hint">直断法无需额外参数。</div>` : ""}
-        ${fld("note", "备注（可选）", "如 PTX AE三开：现场自动探型习得")}`;
-    } else {
-      body = `
-        ${fld("model", "灯具型号", "如 lemesh.light.wy0c15")}
-        ${fld("entity_keyword", "实体关键词", "如 default_power_on_state")}
-        ${fld("m1", "「断电记忆」选项值", "如 断电记忆")}
-        ${fld("m2", "「来电开灯」选项值", "如 上电打开")}
-        ${fld("m3", "「来电关灯」选项值", "如 上电关闭")}
-        ${fld("note", "备注（可选）", "如 乐式泛光灯（实测实体形态）")}`;
+  _work(data) { return this._call({type:DOMAIN+"/workshop",data}); }
+
+  async _manageRecipe(op,id) {
+    const p=this._profiles.switch[id];
+    if(op==="rename"){
+      this._prof={id,alias:p.alias}; this._render();return;
     }
-    return `<div class="sheet">
-      <button class="mask" data-act="prof-close" aria-label="关闭"></button>
-      <div class="sbox"><div class="grabber"></div>
-        <h2>${p.editModel ? "编辑配方" : "新增配方"}</h2>
-        <div class="sheet-sub">${isSw ? "开关恢复配方（断电重启的方法与参数）" : "灯具上电状态属性配方"}</div>
-        ${body}
-        <div class="ft-btns">
-          <button class="btn gray" data-act="prof-close">取消</button>
-          <button class="btn" data-act="prof-save">${I.check} 保存配方</button>
-        </div>
-      </div></div>`;
+    if(op==="delete" && !await this._confirm({title:"删除这条配方？",body:p.alias,okText:"删除",danger:true}))return;
+    try{
+      await this._work({op:op==="commit"?"rename":op,profile_id:id,alias:this._prof?.alias||""});
+      this._prof=null;await this._loadProfiles();
+    }catch(e){this._toastMsg(e.message||String(e),"err")}
   }
 
-  async _saveProf() {
-    const p = this._prof;
-    p.model = (p.model || "").trim();
-    if (!p.model) return this._toastMsg("请填写型号", "err");
-    let profile;
-    if (p.scope === "switch") {
-      profile = { method: p.method };
-      if (p.method === "select") {
-        if (!p.normal_option || !p.wireless_option) return this._toastMsg("请填写普通/无线选项", "err");
-        profile.normal_option = p.normal_option; profile.wireless_option = p.wireless_option;
-      } else if (p.method === "number") {
-        const bi = (p.byte_index || "").trim();
-        if (bi) {
-          let parsed;
-          try { parsed = JSON.parse(bi); } catch (e) { return this._toastMsg("键字节位图不是合法 JSON", "err"); }
-          if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return this._toastMsg("键字节位图必须是对象", "err");
-          profile.byte_index = parsed;
-          profile.normal_byte = Number(p.normal_byte);
-          profile.wireless_byte = Number(p.wireless_byte);
-          if (Number.isNaN(profile.normal_byte) || Number.isNaN(profile.wireless_byte)) return this._toastMsg("请填写普通/无线字节值", "err");
-        } else {
-          if (p.normal_value === "" || p.wireless_value === "") return this._toastMsg("请填写两个魔数（或键字节三件套）", "err");
-          profile.normal_value = Number(p.normal_value); profile.wireless_value = Number(p.wireless_value);
-        }
-      }
-    } else {
-      if (!p.entity_keyword) return this._toastMsg("请填写实体关键词", "err");
-      profile = { entity_keyword: p.entity_keyword,
-        modes: { "断电记忆": p.m1, "来电开灯": p.m2, "来电关灯": p.m3 } };
-    }
-    if (p.note) profile.note = p.note;
-    if ((p.alias || "").trim()) profile.alias = p.alias.trim();
-    try {
-      await this._call({ type: `${DOMAIN}/profile_set`, scope: p.scope, model: p.model, profile });
-      this._prof = null;
-      await this._loadProfiles();
-      this._toastMsg("配方已保存", "ok");
-    } catch (e) { this._toastMsg("保存失败：" + (e.message || e), "err"); }
-    this._render();
+  _profSheet(){
+    return `<div class="sheet"><div class="mask"></div><div class="sbox"><h2>修改配方名称</h2>
+      <input class="inp" aria-label="配方名称" maxlength="80" data-prof="alias" value="${esc(this._prof.alias)}">
+      <div class="ft-btns"><button class="btn gray" data-act="prof-close">取消</button>
+      <button class="btn" data-act="prof-save">保存</button></div></div></div>`;
   }
 
-  /* ---------------- 配方向导 + 听声测试 ---------------- */
-  _today() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
-
-  async _openLearn() {
-    if (!this._devices || !this._devices.length) { await this._scan(true); }
-    const devs = (this._devices || []).filter((d) => d.buttons && d.buttons.length);
-    if (!devs.length) { this._toastMsg("没有扫描到带按键的开关设备，请先到设备页扫描", "err"); return; }
-    this._learn = { step: 0, deviceId: null, deviceLabel: "", model: "", buttons: [],
-      button: null, relay: null, modeEntity: null, btnLabel: "",
-      diff1: null, queue: [], qIdx: 0, phase: "",
-      profile: null, profileLabel: "", lastResult: null };
+  async _openLearn(reuse=false) {
+    if(this._learn)return;
+    if(this._xiaomiMissing&&!this._wiz)return this._startGuide();
+    this.shadowRoot.querySelector(".toast")?.remove();
+    if(!this._devices?.length) await this._scan(true);
+    if(!this._devices?.length)return this._toastMsg("请先在回路页扫描设备","err");
+    const w=this._wiz;
+    const dev=this._devices.find(d=>d.device_id===w?.device_id);
+    const b=dev?.buttons.find(b=>b.index===w.button);
+    if(w&&!b)return this._toastMsg("请重新选择按键","err");
+    const match=reuse?w.recommendation:null;
+    this._learn={step:match?4:b?1:0,deviceId:dev?.device_id,button:b?.index,
+      match,tried:w?.tried||[],alias:"",busy:false,error:"",path:[]};
     this._render();
   }
 
   _devPickerHtml(sel, prefix) {
-    return `<input class="inp" data-psearch="${prefix}" placeholder="搜索开关（模糊：输入名称里的任意字，如「玄」）" value="${esc(sel.search || "")}" style="margin:10px 0 4px">
+    return `<input class="inp" data-psearch="${prefix}" aria-label="搜索开关" placeholder="搜索开关名称，如「玄关」" value="${esc(sel.search || "")}" style="margin:10px 0 4px">
       <div data-pwrap="${prefix}">${this._devPickerBody(sel, prefix)}</div>`;
   }
 
   _devPickerBody(sel, prefix) {
-    const q = (sel.search || "").trim().toLowerCase();
-    const devs = (this._devices || []).filter((d) => d.buttons && d.buttons.length);
+    const q = makeSearch(sel.search);
+    const devs = (this._devices || []).filter((d) => ["wall_switch","actuator"].includes(d.classification) && d.buttons?.length);
     const rooms = {};
     for (const d of devs) {
-      if (q) {
-        const hay = `${d.name || ""} ${d.model || ""}`.toLowerCase();
-        if (!hay.includes(q)) continue;
-      }
+      if (q && !q(d)) continue;
       const r = d.area_name || "未分配房间";
       (rooms[r] = rooms[r] || []).push(d);
     }
@@ -1601,355 +1840,408 @@ class MeshGuardPanel extends HTMLElement {
           <span class="chev">${I.chevD}</span>
         </button>
         <div class="lr-keys" data-keys="${esc(d.device_id)}" style="${on ? "" : "display:none"}">${(d.buttons || []).map((b) =>
-          `<button class="chip-b xs${sel.button === b.index ? " on" : ""}" data-act="${prefix}-btn" data-id="${b.index}">按键${b.index} · ${esc(b.label)}</button>`).join("")}</div>`;
+          `<button class="chip-b xs${on && sel.button === b.index ? " on" : ""}" data-act="${prefix}-btn" data-id="${b.index}">按键${b.index} · ${esc(b.label)}</button>`).join("")}</div>`;
       }).join("")}`).join("");
   }
 
-  _learnSheet() {
-    const L = this._learn;
-    let body = "";
-    let footer = "";
-    if (L.phase === "done") {
-      body = `<div class="hint">🎉 已确定配方：<b>${esc(L.profileLabel)}</b><br><br>确认无误后保存入库，同型号开关的回路将自动继承。<br><br>⚠️ 请记得把该按键<b>切回无线模式</b>（配方运行的前提）。</div>`;
-      footer = `<button class="btn gray" data-act="learn-close">取消</button><button class="btn" data-act="learn-save">${I.check} 保存配方</button>`;
-    } else if (L.phase === "failed") {
-      body = `<div class="hint">所有候选项都没听到继电器声音。可能该型号的继电器通断另有参数，建议用「新增配方」手工填写或联系支持。</div>`;
-      footer = `<button class="btn gray" data-act="learn-close">关闭</button>`;
-    } else if (L.step === 0) {
-      body = `<label class="f-lb">选择开关（按区域分组，点击展开按键）</label>${this._devPickerHtml(L, "learn")}`;
-      footer = `<button class="btn gray" data-act="learn-close">取消</button><button class="btn" data-act="learn-next" ${L.button ? "" : "disabled"}>开始学习</button>`;
-    } else if (L.step === 1) {
-      body = `<div class="hint">第一步：请打开米家 APP，把「${esc(L.deviceLabel)}」的「${esc(L.btnLabel)}」切换到<b>无线模式</b>（已经是无线模式可跳过），然后点下方按钮。</div>`;
-      footer = `<button class="btn gray" data-act="learn-prev">上一步</button><button class="btn" data-act="learn-shot1">已是无线，记录快照</button>`;
-    } else if (L.step === 2) {
-      if (L.phase === "confirm") {
-        body = `<div class="hint">第二步：先试<b>直断法</b>——无线模式下继电器直接通断。<br><br>请走到开关旁边，准备好听继电器「咔嗒」声，然后点下方按钮立即执行（断→通→断→通，两声咔嗒）。</div>`;
-        footer = `<button class="btn gray" data-act="learn-close">取消</button><button class="btn" data-act="learn-exec">我已就位，开始</button>`;
-      } else if (L.phase === "running") {
-        body = `<div class="hint"><span class="spin"></span> 正在执行继电器动作（约 8 秒）…</div>`;
-      } else if (L.phase === "asked") {
-        body = `<div class="hint">测试执行完成（继电器已复电）。<br><br><b>听到继电器咔嗒声了吗？</b></div>`;
-        footer = `<button class="btn gray" data-act="learn-heard" data-v="0">没听到</button><button class="btn" data-act="learn-heard" data-v="1">听到了</button>`;
+  _learnSheet(){
+    const l=this._learn,d=this._devices?.find(d=>d.device_id===l.deviceId);
+    const b=d?.buttons.find(b=>b.index===l.button);
+    const sw=(op,t,secondary=false,disabled=false)=>`<button class="btn ${secondary?"gray":""}" data-act="lesson" data-id="${op}" ${disabled||l.busy?"disabled":""}>${t}</button>`;
+    const step=l.step,learning=step>=1&&step<=3;
+    let title="添加配方",body="",foot="";
+    if(step===0){
+      body=this._devPickerHtml(l,"learn");
+      foot=sw("pick","下一步",false,!b);
+    }else if(step===6){
+      title="已自动匹配";
+      body=`<h3>${esc(l.match.alias)}</h3><p>测试通过后，这个按键就能使用该配方。</p>`;
+      foot=sw("ready","测试");
+    }else if(step===7){
+      title="试试现场学习";
+      body="<p>配方库里没有其他合适的配方了。打开米家，按提示切换两次按键模式，我们会记录变化。</p>";
+      foot=sw("fresh","开始现场学习");
+    }else if(step===8){
+      title="联系开发者";
+      const info=`灯具守护 v${PANEL_VERSION} · HA Core ${this.hass?.config?.version||"—"} · ${d.manufacturer||""} ${d.model_id||d.model} · 固件 ${d.firmware||"未知"} · 第 ${b.index} 键 · 现场验证未通过`;
+      body=`<p>暂时没有找到可用的配方。请用微信扫码联系开发者，并把下方信息发给他。</p>
+        <img class="contact" src="${esc(CONTACT_URL)}" alt="开发者微信二维码">
+        <div class="hint">${esc(info)}</div>`;
+      foot=`<button class="btn" data-act="copy" data-v="${esc(info)}">${I.copy} 复制设备信息</button>`;
+    }else if(step===9){
+      title="请先检查开关";
+      body="<p>测试已暂停。请在米家检查供电和日常模式，再返回回路查看状态。</p>";
+      foot=sw("help","联系开发者");
+    }else if(step<=3){
+      title=["","确认日常模式","切换到普通开关","切回日常模式"][step];
+      if(step===1){
+        body="<p>在米家确认这个按键处于无线或场景模式，灯具保持常供电。</p>";
+        foot=sw("start","记录日常模式");
+      }else if(step===2){
+        body=`<p>在米家把第 ${b.index} 键切到普通开关模式，其他按键保持不变。</p>
+          ${l.noChange?sw("back","仍未识别，先切回日常模式",true):""}`;
+        foot=sw("diff","已切换");
+      }else{
+        body=`<p>在米家把第 ${b.index} 键切回原来的无线或场景模式，然后回来确认。</p>`;
+        foot=sw("restore","已切回，确认");
       }
-    } else if (L.step === 3) {
-      if (!L.diff1) {
-        body = `<div class="hint">第三步：请打开米家 APP，把该键切换到<b>普通/有线模式</b>，切换完成后点下方按钮。</div>`;
-        footer = `<button class="btn gray" data-act="learn-prev">上一步</button><button class="btn" data-act="learn-shot2">已切换，比对变化</button>`;
-      } else {
-        body = `<div class="hint">检测到以下参数变化（无线 → 普通）：</div>${this._learnDiffRows(L.diff1)}<div class="hint">接下来用继电器声音自动筛选配方（每轮约 8 秒），请待在开关旁。</div>`;
-        footer = `<button class="btn gray" data-act="learn-prev">上一步</button><button class="btn" data-act="learn-test">开始听声验证</button>`;
-      }
-    } else if (L.step === 4) {
-      if (L.phase === "confirm") {
-        const t = L.queue[L.qIdx];
-        body = `<div class="hint">第 ${L.qIdx + 1}/${L.queue.length} 项测试：<b>${esc(t.label)}</b><br><br>请走到开关旁边，准备好听继电器「咔嗒」声，然后点下方按钮立即执行（断→通→断→通，两声咔嗒）。</div>`;
-        footer = `<button class="btn gray" data-act="learn-close">取消</button><button class="btn" data-act="learn-exec">我已就位，开始</button>`;
-      } else if (L.phase === "running") {
-        body = `<div class="hint"><span class="spin"></span> 正在执行继电器动作（约 8 秒）…</div>`;
-      } else if (L.phase === "asked") {
-        body = `<div class="hint">测试执行完成（继电器已复电、模式已还原）。<br><br><b>听到继电器咔嗒声了吗？</b></div>`;
-        footer = `<button class="btn gray" data-act="learn-heard" data-v="0">没听到</button><button class="btn" data-act="learn-heard" data-v="1">听到了</button>`;
-      }
+    }else if(step===4){
+      title="请到开关旁，听继电器的声音";
+      const lamps=this._wiz?.lights||this._circuits?.find(c=>c.relay_entity===b?.relay)?.lights;
+      body=`<p>确认按键处于日常模式。这一路会短暂断电再恢复，请听是否有断开和吸合两声。</p>
+        ${lamps?.length?`<div class="hint">将断电约 1.5 秒 · ${esc(lamps.slice(0,3).map(id=>this._lampName(id)).join("、"))}${lamps.length>3?" 等 "+lamps.length+" 盏":""}</div>`:""}`;
+      foot=sw("test","我已就位，验证");
+    }else if(step===5){
+      title=l.ok?"听到断开和吸合两声了吗？":"这次测试未通过";
+      body=`<p>${l.ok?"请确认声音来自这个按键，无需等待灯具上线。":"开关未完成验证，不能保存本次结果。"}
+        ${l.more?"继续测试会让这一路再次短暂断电。":""}</p>
+        ${!l.ok||l.match?"":`<label class="f-lb">配方名称</label><input class="inp" maxlength="80" data-k="recipeName" value="${esc(l.alias)}">`}
+        `;
+      foot=sw("retry",l.more?(l.ok?"没听到，继续测试":"继续测试"):l.ok?"没听到":l.match?"现场学习":"联系开发者",l.ok)
+        +(l.ok?sw("save","听到了，保存"):"");
     }
-    return `<div class="sheet">
-      <button class="mask" data-act="learn-close" aria-label="关闭"></button>
-      <div class="sbox"><div class="grabber"></div>
-        <h2>配方向导</h2>
-        <div class="sheet-sub">傻瓜式学习开关恢复配方：无线快照 → 直断试 → 切普通比对 → 听声验证 → 入库</div>
-        ${body}
-        ${footer ? `<div class="ft-btns">${footer}</div>` : ""}
-      </div></div>`;
+    const back=`data-act="lesson" data-id="close" ${l.busy?"disabled":""}`;
+    const section=learning?"现场学习":step===4||step===5?"听声验证":"配方库";
+    return `<div class="sheet"><div class="mask"></div><div class="sbox flow mg-lesson" role="dialog" aria-modal="true" aria-labelledby="learn-heading">
+      ${this._flowHeader(section,step,learning?3:0,back,!!l.session||[5,7,8,9].includes(step))}
+      <div class="flow-main">
+        <h2 id="learn-heading" tabindex="-1">${title}</h2>
+        <div class="flow-device">${step?esc(d?.name)+" · 第 "+l.button+" 键":"选择开关和供电按键，自动匹配配方。"}</div>
+        ${l.busy?`<div class="mg-row" role="status"><span class="spin"></span> ${l.testing?"正在测试，请留意开关声音…":"正在处理…"}</div>`:body}
+        ${l.error?`<div class="notice err" role="alert">${esc(l.error)}</div>`:""}
+      </div>
+      <div class="flow-footer"><div class="flow-actions">${foot}</div></div></div></div>`;
   }
 
-  _learnDiffRows(diff) {
-    if (!diff || !diff.changed || !diff.changed.length) return `<div class="hint">没有检测到参数变化——请确认米家 APP 里确实切换了模式。</div>`;
-    return diff.changed.map((c) => {
-      let line;
-      if (c.domain === "select") line = `下拉框 ${esc(c.name || c.entity_id)}：${esc(c.old ?? "-")} → ${esc(c.new)}`;
-      else if (c.domain === "number") {
-        line = `参数 ${esc(c.name || c.entity_id)}：${c.old_hex ?? c.old ?? "-"} → ${c.new_hex ?? c.new}`;
-        if (c.changed_bytes && c.changed_bytes.length) line += `（变化字节：${c.changed_bytes.map((i) => i + 1).join("、")}）`;
-      } else line = `${esc(c.entity_id)}：${esc(c.old ?? "-")} → ${esc(c.new)}`;
-      return `<div class="mrow"><span class="bd b-orange mb">${c.domain === "select" ? "选项" : "数值"}</span><span class="mf">${line}</span></div>`;
-    }).join("");
-  }
-
-  _entityPrefix(relay) {
-    // "switch.<前缀>_on_p_<siid>_1" → "<前缀>"（等价 Python 的 rsplit("_on_p_",1)[0]）
-    const body = (relay || "").split(".")[1] || "";
-    const idx = body.lastIndexOf("_on_p_");
-    return idx >= 0 ? body.substring(0, idx) : body;
-  }
-
-  _buildLearnQueue() {
-    const L = this._learn;
-    // 注意：diff1 的方向是「无线 → 普通」，因此 pair.new = 普通值、pair.old = 无线值
-    const queue = [];
-    if (!L.relay) { this._toastMsg("未找到该按键的继电器实体，无法生成候选配方", "err"); return []; }
-    const prefix = this._entityPrefix(L.relay);
-    const changed = (L.diff1 && L.diff1.changed) || [];
-    for (const c of changed.filter((x) => x.domain === "select" && x.options && x.options.length)) {
-      const normal = c.options.find((o) => String(o).includes("有线")) || c.new;
-      const wireless = c.options.find((o) => String(o).includes("无线") && !String(o).includes("有线")) || c.old;
-      if (normal && wireless && normal !== wireless) {
-        queue.push({ label: `模式切换法（${c.name || c.entity_id}）`, entity: c.entity_id,
-          profile: { method: "select", normal_option: normal, wireless_option: wireless } });
-      }
-    }
-    for (const c of changed.filter((x) => x.domain === "number")) {
-      const suffix = c.entity_id.split(".")[1].substring(prefix.length + 1);
-      if ((c.changed_bytes || []).length === 1) {
-        const i = c.changed_bytes[0];
-        const pair = (c.byte_pairs || []).find((p) => p.index === i) || { old: 0, new: 0 };
-        queue.push({ label: `参数法·键字节（${c.name || c.entity_id}）`, entity: c.entity_id,
-          profile: { method: "number", buttons: { [String(L.button)]: suffix },
-                     byte_index: { [String(L.button)]: i },
-                     normal_byte: pair.new, wireless_byte: pair.old,
-                     verify_via: "number_readback" } });
-      } else {
-        queue.push({ label: `参数法·整值（${c.name || c.entity_id}）`, entity: c.entity_id,
-          profile: { method: "number", buttons: { [String(L.button)]: suffix },
-                     normal_value: parseInt(c.new, 10), wireless_value: parseInt(c.old, 10) } });
-      }
-    }
-    return queue;
-  }
-
-  _syncPickFooter(act, enabled) {
-    const btn = this.shadowRoot.querySelector(`[data-act="${act}"]`);
-    if (btn) btn.disabled = !enabled;
-  }
-
-  _learnPickDevice(id) {
-    const d = (this._devices || []).find((x) => x.device_id === id);
-    if (!d) return;
-    const L = this._learn;
-    L.deviceId = id;
-    L.deviceLabel = d.name || d.model || id;
-    L.model = d.model || "";
-    L.buttons = d.buttons || [];
-    L.button = null;
-    L.relay = null;
-    // 局部更新：只切换行高亮与按键显隐，不整页重绘（避免滚动回跳）
-    this.shadowRoot.querySelectorAll('[data-act="learn-dev"]').forEach((n) => n.classList.toggle("on", n.dataset.id === id));
-    this.shadowRoot.querySelectorAll("[data-keys]").forEach((n) => { n.style.display = n.dataset.keys === id ? "" : "none"; });
-    this.shadowRoot.querySelectorAll('[data-act="learn-btn"]').forEach((n) => n.classList.remove("on"));
-    this._syncPickFooter("learn-next", false);
-  }
-
-  _learnPickButton(idx) {
-    const b = (this._learn.buttons || []).find((x) => String(x.index) === String(idx));
-    if (!b) return;
-    this._learn.button = Number(idx);
-    this._learn.relay = b.relay;
-    this._learn.modeEntity = b.mode_entity || null;
-    this._learn.btnLabel = b.label || `按键${idx}`;
-    this.shadowRoot.querySelectorAll('[data-act="learn-btn"]').forEach((n) => n.classList.toggle("on", String(n.dataset.id) === String(idx)));
-    this._syncPickFooter("learn-next", true);
-  }
-
-  async _learnShotWireless() {
-    const L = this._learn;
-    try {
-      await this._call({ type: `${DOMAIN}/learn_snapshot`, device_id: L.deviceId });
-      L.queue = [{ label: "直断法（无线模式下继电器直接通断）", entity: null, profile: { method: "direct" } }];
-      L.qIdx = 0;
-      L.step = 2;
-      L.phase = "confirm";
-      this._render();
-    } catch (e) { this._toastMsg("快照失败：" + (e.message || e), "err"); }
-  }
-
-  async _learnDiff() {
-    try {
-      const r = await this._call({ type: `${DOMAIN}/learn_diff`, device_id: this._learn.deviceId });
-      this._learn.diff1 = r;
-      if (!r.changed || !r.changed.length) { this._toastMsg("没有检测到参数变化，请确认已切换模式", "err"); return; }
-      this._learn.queue = this._buildLearnQueue();
-      if (!this._learn.queue.length) { this._toastMsg("没有生成可用候选，请重试或联系支持", "err"); return; }
-      this._learn.qIdx = 0;
-      this._render();
-    } catch (e) { this._toastMsg("比对失败：" + (e.message || e), "err"); }
-  }
-
-  async _learnExec() {
-    const L = this._learn;
-    L.phase = "running";
-    this._render();
-    const t = L.queue[L.qIdx];
-    try {
-      const r = await this._call({ type: `${DOMAIN}/recipe_test`,
-        profile: t.profile, relay_entity: L.relay,
-        mode_entity: t.entity || undefined, button: L.button });
-      L.lastResult = r.result;
-    } catch (e) { L.lastResult = { error: e.message || String(e) }; }
-    L.phase = "asked";
-    this._render();
-  }
-
-  async _learnHeard(v) {
-    const L = this._learn;
-    const t = L.queue[L.qIdx];
-    if (v === "1") {
-      L.profile = t.profile;
-      const m = t.profile.method;
-      L.profileLabel = m === "direct" ? "直断法"
-        : m === "select" ? `模式切换法（${t.profile.normal_option} / ${t.profile.wireless_option}）`
-        : t.profile.byte_index ? "参数法（键字节，自动学习）" : "参数法（整值，自动学习）";
-      L.profile.tested = this._today();
-      L.profile.tested_ok = true;
-      L.phase = "done";
-    } else if (L.step === 2) {
-      // 直断法未通过 → 进入切普通比对
-      L.step = 3;
-      L.phase = "";
-      L.diff1 = null;
-    } else {
-      L.qIdx += 1;
-      L.phase = L.qIdx >= L.queue.length ? "failed" : "confirm";
-    }
-    this._render();
-  }
-
-  async _learnSave() {
-    const L = this._learn;
-    if (!L.model) { this._toastMsg("设备无型号信息，无法入库", "err"); return; }
-    L.profile.note = `配方向导学习 + 听声验证通过 ${L.profile.tested}`;
-    try {
-      await this._call({ type: `${DOMAIN}/profile_set`, scope: "switch", model: L.model, profile: L.profile });
-      this._learn = null;
-      await this._loadProfiles();
-      this._toastMsg(`配方已入库：${L.model}`, "ok");
-    } catch (e) { this._toastMsg("保存失败：" + (e.message || e), "err"); this._render(); }
-  }
-
-  async _openTest(model) {
-    const p = (this._profiles && this._profiles.switch && this._profiles.switch[model]) || null;
-    if (!p) return;
-    if (!this._devices || !this._devices.length) { await this._scan(true); }
-    this._test = { model, profile: p, phase: "pick", deviceId: null, deviceLabel: "", buttons: [],
-      button: null, relay: null, modeEntity: null, btnLabel: "", result: null };
-    this._render();
-  }
-
-  _modeEntityForTest(profile, relay, idx, btnModeEntity) {
-    if (profile.method === "select") return btnModeEntity || null;
-    if (profile.method === "number") {
-      const suffix = (profile.buttons || {})[String(idx)];
-      if (suffix) {
-        const prefix = this._entityPrefix(relay);
-        return `number.${prefix}_${suffix}`;
-      }
-      return btnModeEntity || null;
-    }
-    return null;
-  }
-
-  _testPickDevice(id) {
-    const T = this._test;
-    const d = (this._devices || []).find((x) => x.device_id === id);
-    if (!d) return;
-    T.deviceId = id;
-    T.deviceLabel = d.name || d.model || id;
-    T.buttons = d.buttons || [];
-    T.button = null;
-    T.relay = null;
-    this.shadowRoot.querySelectorAll('[data-act="test-dev"]').forEach((n) => n.classList.toggle("on", n.dataset.id === id));
-    this.shadowRoot.querySelectorAll("[data-keys]").forEach((n) => { n.style.display = n.dataset.keys === id ? "" : "none"; });
-    this.shadowRoot.querySelectorAll('[data-act="test-btn"]').forEach((n) => n.classList.remove("on"));
-    this._syncPickFooter("test-confirm", false);
-  }
-
-  _testPickButton(idx) {
-    const T = this._test;
-    const b = (T.buttons || []).find((x) => String(x.index) === String(idx));
-    if (!b) return;
-    T.button = Number(idx);
-    T.relay = b.relay;
-    T.btnLabel = b.label || `按键${idx}`;
-    T.modeEntity = this._modeEntityForTest(T.profile, b.relay, Number(idx), b.mode_entity || null);
-    this.shadowRoot.querySelectorAll('[data-act="test-btn"]').forEach((n) => n.classList.toggle("on", String(n.dataset.id) === String(idx)));
-    this._syncPickFooter("test-confirm", true);
-  }
-
-  _testSheet() {
-    const T = this._test;
-    let body = "";
-    let footer = "";
-    if (T.phase === "pick") {
-      body = `<label class="f-lb">测试配方：${esc(T.model)}（${esc(METHOD_LABEL[T.profile.method] || T.profile.method || "未知")}）</label>
-        <label class="f-lb">选择该型号的一台开关（点击展开按键）</label>${this._devPickerHtml(T, "test")}`;
-      footer = `<button class="btn gray" data-act="test-close">取消</button><button class="btn" data-act="test-confirm" ${T.button ? "" : "disabled"}>下一步</button>`;
-    } else if (T.phase === "confirm") {
-      body = `<div class="hint">将执行：${T.profile.method === "direct" ? "直接 断→通→断→通" : "切普通 → 断→通→断→通 → 还原无线"}<br><br>请<b>走到开关旁边</b>，准备好听继电器「咔嗒」声（两声），点击后立即执行。</div>`;
-      footer = `<button class="btn gray" data-act="test-close">取消</button><button class="btn" data-act="test-exec">我已就位，开始</button>`;
-    } else if (T.phase === "running") {
-      body = `<div class="hint"><span class="spin"></span> 正在执行（约 8 秒）…</div>`;
-    } else if (T.phase === "asked") {
-      body = `<div class="hint">执行完成（继电器已复电、模式已还原）。<br><br><b>听到继电器咔嗒声了吗？</b></div>`;
-      footer = `<button class="btn gray" data-act="test-heard" data-v="0">没听到</button><button class="btn" data-act="test-heard" data-v="1">听到了</button>`;
-    } else if (T.phase === "passed") {
-      body = `<div class="hint">✅ 听声验证通过，已记入配方（${esc(T.model)}）。</div>`;
-      footer = `<button class="btn" data-act="test-close">完成</button>`;
-    } else if (T.phase === "failed") {
-      body = `<div class="hint">❌ 未听到继电器声音——该配方对这台开关可能无效（也可能当前不在普通模式）。<br><br>建议用<b>配方向导</b>重新学习这台开关的正确配方（自动逐个试直断/模式切换/参数法）。</div>`;
-      footer = `<button class="btn gray" data-act="test-close">关闭</button><button class="btn" data-act="test-learn">${I.wand} 配方向导重新学习</button>`;
-    }
-    return `<div class="sheet">
-      <button class="mask" data-act="test-close" aria-label="关闭"></button>
-      <div class="sbox"><div class="grabber"></div>
-        <h2>听声测试</h2>
-        <div class="sheet-sub">以继电器咔嗒声验证配方（约 8 秒，不依赖灯具掉线）</div>
-        ${body}
-        ${footer ? `<div class="ft-btns">${footer}</div>` : ""}
-      </div></div>`;
-  }
-
-  async _testExec() {
-    const T = this._test;
-    T.phase = "running";
-    this._render();
-    try {
-      const r = await this._call({ type: `${DOMAIN}/recipe_test`,
-        profile: T.profile, relay_entity: T.relay,
-        mode_entity: T.modeEntity || undefined, button: T.button });
-      T.result = r.result;
-    } catch (e) { T.result = { error: e.message || String(e) }; }
-    T.phase = "asked";
-    this._render();
-  }
-
-  async _testHeard(v) {
-    const T = this._test;
-    const p = { ...(T.profile || {}) };
-    p.tested = this._today();
-    p.tested_ok = v === "1";
-    try {
-      await this._call({ type: `${DOMAIN}/profile_set`, scope: "switch", model: T.model, profile: p });
-      if (this._profiles && this._profiles.switch) this._profiles.switch[T.model] = p;
-    } catch (e) { this._toastMsg("记录失败：" + (e.message || e), "err"); }
-    T.phase = v === "1" ? "passed" : "failed";
-    this._render();
-  }
-
-  async _testToLearn() {
-    const T = this._test;
-    const dev = (this._devices || []).find((x) => x.device_id === T.deviceId);
-    this._test = null;
-    this._learn = {
-      step: 3, phase: "", diff1: null, queue: [], qIdx: 0,
-      deviceId: T.deviceId, deviceLabel: T.deviceLabel,
-      model: dev ? (dev.model || "") : "",
-      buttons: T.buttons, button: T.button, relay: T.relay,
-      modeEntity: T.modeEntity, btnLabel: T.btnLabel,
-      profile: null, profileLabel: "", lastResult: null,
+  async _lesson(op){
+    const l=this._learn;if(!l||l.busy)return;
+    const d=this._devices?.find(d=>d.device_id===l.deviceId),b=d?.buttons.find(b=>b.index===l.button);
+    const release=async()=>{
+      if(l.session)await this._work({op:"close",session:l.session}).catch(()=>{});
+      l.session=null;
     };
-    // 记录当前（无线）快照，供切普通后 diff 比对使用
-    try { await this._call({ type: `${DOMAIN}/learn_snapshot`, device_id: T.deviceId }); } catch (_) {}
+    if(op==="close"){
+      // 只回退纯页面步骤。记录模式或测试供电后须结束本次会话。
+      if(!l.session&&l.path.length){
+        l.step=l.path.pop();l.error="";
+        if(l.step===0)l.match=null;
+        this._render();return;
+      }
+      if([2,3].includes(l.step)&&!await this._confirm({title:"确认已切回原模式？",body:"退出前，请在米家把该按键恢复到原来的日常模式。",okText:"已恢复，退出"}))return;
+      l.busy=true;await release();
+      this._learn=null;this._render();return;
+    }
+    if(!b)return;
+    l.error="";
+    l.busy=true;l.testing=op==="test"||(op==="retry"&&l.more);
+    this._render();
+    const action=(cmd,extra={})=>this._work({op:cmd,session:l.session,device:d.device_id,relay:b.relay,...extra});
+    try{
+      if(op==="pick"){
+        l.match=await this._match(d,b);
+        l.path.push(0);l.step=l.match?6:1;
+      }else if(op==="ready"){l.path.push(l.step);l.step=4}
+      else if(op==="fresh"){l.path.push(l.step);l.match=null;l.step=1}
+      else if(op==="help"){await release();l.step=8}
+      else if(op==="start"){
+        l.session=(await action("start",{tried:l.tried})).session;l.path=[];
+        const model=(d.model_id||d.model||"开关").slice(0,65);
+        const names=new Set(Object.values(this._profiles?.switch||{}).map(p=>p.alias));
+        l.alias=model;
+        for(let i=2;names.has(l.alias);i++)l.alias=model+" · "+i;
+        l.step=2;
+      }else if(op==="diff"){
+        await action("diff");l.direct=false;l.step=3;
+      }else if(op==="back"){
+        l.direct=true;l.step=3;
+      }else if(op==="restore"){
+        const result=await action(l.direct?"direct":"restore");
+        if(result.total)l.step=4;
+        else{await release();l.step=8}
+      }else if(op==="retry"&&!l.more){
+        await release();
+        if(l.match&&this._wiz)Object.assign(this._wiz,{recommendation:null,profile_id:"",matchError:"",tried:l.tried,detached:true});
+        l.step=l.match?7:8;
+      }else if(l.testing){
+        if(!l.session){l.session=(await action("start",{profile_id:l.match.id})).session;l.path=[];}
+        const result=await action(op==="test"?"test":"next");
+        if(result.profile_id)l.tried.push(result.profile_id);
+        if(l.match&&this._wiz&&(!result.ok||op==="retry")){
+          Object.assign(this._wiz,{recommendation:null,profile_id:"",matchError:"",tried:l.tried,detached:true});
+        }
+        Object.assign(l,{step:5,ok:result.ok,more:result.more,error:result.error||""});
+      }else if(op==="save"){
+        const result=await action("save",{alias:l.alias,heard:true});
+        this._learn=null;
+        await this._loadProfiles();
+        const id=result.profile_id;
+        if(this._wiz)Object.assign(this._wiz,{profile_id:id,detached:false,matchError:"",tried:[],
+          recommendation:{id,alias:this._profiles?.switch[id]?.alias||l.alias||l.match?.alias,verified:true}});
+        this._toastMsg(this._wiz?"验证通过，请保存回路":l.match?"按键验证已保存":"已保存到配方库","ok");
+      }
+    }catch(e){
+      l.error=e.message||String(e);
+      if(op==="diff")l.noChange=l.error.includes("未检测到切换");
+      if(l.testing)l.step=9;
+    }finally{l.busy=false;l.testing=false;this._render()}
+  }
+
+  _guideKey(){return "mesh-guard:guide:"+ (this._settings?.device_fingerprint||"local")}
+  _startGuide(){
+    this._guide={step:0,path:[],mi:this._xiaomiMissing?(this._miState==="unavailable"?2:0):null,url:this._setDraft.wework_webhook??this._settings?.wework_webhook??"",busy:false};
+    this._render();
+  }
+  _flowHeader(label,index,total,back,exit=false){
+    const meter=total?`<div class="flow-progress" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<index?"on":""}"></i>`).join("")}</div>`:"";
+    return `<div class="flow-top"><div class="flow-nav">
+      <button class="flow-back${exit?" exit":""}" ${back}>${exit?I.x:I.chevR}${exit?"退出":"返回"}</button>
+      <div class="flow-stage" aria-live="polite">${label}${total?`<b>${index} / ${total}</b>`:""}</div>
+    </div>${meter}</div>`;
+  }
+
+  _guideSheet(){
+    const g=this._guide,mi=g.mi!=null;
+    const attrs=id=>`data-act="guide" data-id="${id}" ${g.busy?"disabled":""}`;
+    const button=(id,label,style="btn")=>`<button class="${style}" ${attrs(id)}>${label}</button>`;
+    const link=(url,label,primary=false)=>`<a class="${primary?"btn flow-cta":"flow-option"}" target="_blank" rel="noopener noreferrer" href="${url}">${label}${I.external}</a>`;
+    const openHA=()=>link("/config/integrations","打开设备与服务");
+    const list=(...rows)=>`<ol class="directions">${rows.map(t=>`<li><span>${t}</span></li>`).join("")}</ol>`;
+    const links=(...items)=>`<div class="flow-links">${items.join("")}</div>`;
+    const alt=(id,t)=>button(id,t,"flow-plain muted");
+    const notify=mi&&!g.saved?button("mi-notify",I.bell+'先设置群通知<span class="arr">'+I.chevR+'</span>',"flow-plain"):"";
+    let section="接入米家",index=g.mi+1,total=3,icon=I.house,title="",body="",tip="",actions="",extras="",question="",pair=false;
+    if(mi){
+      extras=alt("end","稍后接入")+notify;
+      if(g.mi===0){
+        title="接入 Xiaomi Home";
+        body=list("在电脑上打开<strong>灯具守护部署助手</strong>，选择下方这台 HA。","选择<strong>接入米家</strong>。助手会检查并自动安装 Xiaomi Home，无需 HACS 或 GitHub 账号。","在小米页面登录，按提示完成验证，再选择家庭。")+
+          `<div class="flow-device" style="margin-top:14px">当前 HA　<strong>${esc(location.host||"离线演示")}</strong></div>`;
+        tip="在助手中授权会自动返回所选 HA。已完成登录时，回到这里检查连接。";
+        question="需要在 HA 中自行设置？";
+        pair=true;
+        actions=button("mi-next","手动安装说明","btn gray")+button("mi-login","检查接入情况","btn tint");
+      }else if(g.mi===1){
+        icon=I.download;title="手动安装 Xiaomi Home";
+        body=list("可以优先使用部署助手自动安装。如需手动安装，在 <strong>HACS</strong> 搜索 <strong>Xiaomi Home</strong>。",
+          "确认作者是 <strong>XiaoMi</strong>，打开详情点「<strong>下载</strong>」。",
+          "按提示重启 HA，再打开灯具守护。")+
+          links(link("https://github.com/XiaoMi/ha_xiaomi_home","查看小米官方安装说明"),
+                link("https://www.hacs.xyz/docs/use/download/download/","侧边栏没有 HACS？查看安装方法"));
+        actions=button("mi-next","已安装，去登录");
+      }else{
+        const reconnect=this._miState==="unavailable";
+        icon=I.link;title=reconnect?"重新连接米家":"检查米家连接";
+        body=(reconnect?list("在<strong>设备与服务</strong>中找到 <strong>Xiaomi Home</strong> 或 <strong>Xiaomi Miot Auto</strong>。",
+           "根据页面提示启用集成、重新登录或重新加载。"):
+          list("在「<strong>添加集成</strong>」里选择 <strong>Xiaomi Home</strong>。",
+               "选择与米家 App 相同的地区，登录小米账号并授权。",
+               "回到 HA，勾选要接入的家庭，完成设备同步。"))+links(openHA());
+        tip="若授权后无法返回，请回到电脑上的部署助手，选择「接入米家」重新授权，无需改网址。";
+        actions=button("mi-check",g.busy?"正在检查…":"检查连接");
+      }
+    }else if(g.step===0){
+      section="新手引导";total=0;icon=I.okc;title="米家已连接";
+      body=list("在 HA 的<strong>设备与服务</strong>里查看同步的灯具，核对家庭和房间。","下一步可设置企业微信群通知，接收掉线提醒和修复结果。");
+      actions=button("next","设置群通知");
+      extras=alt("skip","稍后设置");
+    }else if(g.step===4){
+      section="新手引导";total=0;icon=this._xiaomiMissing?I.house:I.bulb;
+      title=this._xiaomiMissing?"接入米家后再创建回路":"创建第一条回路";
+      body=this._xiaomiMissing?`<p>${g.saved?"群通知已保存。":""}接入 Xiaomi Home 后，就可以选择供电开关、按键和灯具。也可以稍后从总览继续。</p>`:
+        list("选择给灯具供电的<strong>开关和按键</strong>，未接线的按键留空。","勾选这个按键控制的<strong>灯具</strong>。每盏灯只能加入一条回路。",
+             "核对自动匹配的配方。没有合适的配方时，跟着提示现场学习。");
+      actions=this._xiaomiMissing?button("mi-start","继续接入米家"):button("circuit","新建回路");
+      extras=alt("skip","稍后再说");
+    }else{
+      section="设置群通知";index=g.step;icon=I.bell;
+      extras=alt("skip","跳过群通知");
+      if(g.step===1){
+        title="选择企业微信群";
+        body=list("打开电脑版<strong>企业微信</strong>，选一个企业内部群。",
+          "点群聊右上角的「<strong>…</strong>」。也可右键群聊，选「<strong>管理聊天信息</strong>」。");
+        tip="普通微信群不支持群机器人。没有管理权限时，可联系企业管理员。";
+        actions=button("next","已打开群设置");
+        extras+=button("paste","已有地址"+I.chevR,"flow-plain");
+      }else if(g.step===2){
+        icon=I.dev;title="添加群机器人";
+        body=list("在群设置里找「<strong>消息推送</strong>」或「<strong>群机器人</strong>」。",
+          "点「<strong>添加</strong>」，选「<strong>自定义消息推送</strong>」。起名为「灯具守护」并保存。",
+          "找到 <strong>Webhook 地址</strong>，点「<strong>复制</strong>」。");
+        tip="如果群里已有机器人，也可以直接复制它的地址。";
+        actions=button("next","已复制地址");
+      }else{
+        icon=I.link;title="测试群通知";
+        body=`<p>粘贴群机器人的完整地址，发送一条测试消息。确认群里收到后再保存。</p>
+          <label class="f-lb" for="mg-hook">Webhook 地址</label>
+          <input id="mg-hook" type="password" class="inp" data-k="guideUrl" value="${esc(g.url)}" placeholder="粘贴 Webhook 地址" autocomplete="off" ${g.busy?"disabled":""}>
+          ${g.sent?'<div class="notice" role="status">已发送测试请求，请在群里查看「灯具守护 · 通知测试」。</div>':""}`;
+        tip="地址仅用于这台 HA，请勿分享给他人。";
+        actions=g.sent?button("save",g.busy?"正在保存…":"已收到，保存"):button("test",g.busy?"正在发送…":"发送测试消息");
+        if(g.sent)extras+=button("test","重新发送","flow-plain");
+      }
+    }
+    return `<div class="sheet"><div class="mask"></div><div class="sbox flow" role="dialog" aria-modal="true" aria-labelledby="guide-heading">
+      ${this._flowHeader(section,index,total,attrs("prev"))}
+      <div class="flow-main">
+        <div class="flow-title"><span class="mark${icon===I.okc?" good":""}" aria-hidden="true">${icon}</span><h2 id="guide-heading" tabindex="-1">${title}</h2></div>
+        ${body}${tip?`<div class="tip">${tip}</div>`:""}
+        ${g.error?`<div class="notice ${mi?"warn":"err"}" role="alert">${esc(g.error)}</div>`:""}
+      </div>
+      <div class="flow-footer">${question?`<div class="question">${question}</div>`:""}
+        <div class="flow-actions${pair?" equal":""}">${actions}</div>
+        <div class="flow-alt">${extras}</div>
+      </div>
+    </div></div>`;
+  }
+  async _guideAction(op){
+    const g=this._guide;if(!g||g.busy)return;
+    g.error="";
+    if(op==="prev"&&!g.path.length)op="end";
+    if(op==="end"||op==="circuit"||(op==="skip"&&[0,4].includes(g.step))){
+      try{localStorage.setItem(this._guideKey(),"done")}catch{}
+      this._guide=null;
+      if(op==="circuit"){this._setTab("circuits");this._openWiz()}
+      this._render();return;
+    }
+    if(op==="mi-check"){
+      g.busy=true;this._render();
+      await this._loadStatus();
+      if(this._guide!==g)return;
+      g.busy=false;
+      if(this._xiaomiMissing)g.error=this._connectError||"还没检测到已加载的米家集成。请确认已完成配置，并等待 HA 加载。";
+      this._render();return;
+    }
+    const visit=(step,mi=null)=>{
+      g.path.push({step:g.step,mi:g.mi});
+      g.step=step;g.mi=mi;
+    };
+    if(op==="prev"){
+      const previous=g.path.pop();
+      if(previous)Object.assign(g,previous);
+    }
+    if(op==="mi-start")visit(g.step,this._miState==="unavailable"?2:0);
+    if(op==="mi-login")visit(g.step,2);
+    if(op==="mi-next"&&g.mi!=null&&g.mi<2)visit(g.step,g.mi+1);
+    if(op==="mi-notify")visit(1);
+    if(op==="skip")visit(4);
+    if(op==="paste")visit(3);
+    if(op==="next"&&g.step<3)visit(g.step+1);
+    if(op==="test"||op==="save"){
+      g.busy=true;this._render();
+      try{
+        const url=g.url.trim();
+        if(op==="test"){
+          g.sent=false;
+          if(!url)throw Error("请先粘贴群机器人的 Webhook 地址");
+          await this._call({type:DOMAIN+"/test_hook",url});
+          g.sent=url;
+        }else if(g.sent===url&&url){
+          await this._call({type:DOMAIN+"/set_settings",settings:{wework_webhook:url}});
+          this._settings.wework_webhook=url;
+          delete this._setDraft.wework_webhook;
+          g.saved=true;visit(4);this._toastMsg("群通知已保存","ok");
+        }
+      }catch(e){g.error=e.message||String(e)}
+      finally{g.busy=false}
+    }
     this._render();
   }
 
   /* ---------------- 设置 ---------------- */
+  _updateCard() {
+    const u = this._updateState || {}, busy = this._updateBusy;
+    const button = (op, label, primary=false) =>
+      `<button class="btn sm${primary ? "" : " tint"}" data-act="update-${op}" ${busy?"disabled":""}>${label}</button>`;
+    const stale = u.current && u.current !== PANEL_VERSION;
+    const pending = !!u.pending, ready = !!u.available;
+    const title = stale ? "更新已生效" : pending ? "重启后生效" : ready ? "发现新版本" : "集成更新";
+    const status = stale ? "请刷新页面，加载新版灯具守护。" :
+      pending ? (u.restarting ? "已请求重启，HA 恢复连接后请刷新页面。" : "新版已安装。重启 HA 时，全屋自动化会短暂停止。") :
+      ready ? (u.offline ? "离线更新包已验证" : "已验证发布信息") :
+      u.offline ? (u.latest === u.current ? "所选更新包与当前版本相同，无需安装。" : "所选更新包版本较低，已保留当前版本。") :
+      u.latest ? (u.latest === u.current ? "已是最新正式版" : "当前版本高于发布渠道的版本") :
+      "支持在线检查，也可以直接选择安装商发来的更新包。";
+    const target = u.pending || (ready && u.latest);
+    return `<div class="card mg-update">
+      <div class="mg-title"><h3>${title}</h3><span class="bd b-blue">v${esc(u.current || PANEL_VERSION)}${target ? " → v"+esc(target) : ""}</span></div>
+      <div class="hint" role="status">${esc(busy || status)}</div>
+      ${ready && !pending && !busy && u.notes ? `<div class="update-notes">${esc(u.notes)}</div>` : ""}
+      ${this._updateError ? `<div class="notice warn" role="alert">${esc(this._updateError)}</div>` : ""}
+      <div class="acts">
+        ${stale || u.restarting ? button("reload", "刷新页面", true) :
+          pending ? button("restart", "重启 HA", true) :
+          ready ? button("install", "安装更新", true) + button("discard", "暂不更新") +
+            (this._updateError && !u.offline ? button("file", "选择离线包") : "") :
+          button("check", this._updateError ? "重新检查" : "检查更新", true) + button("file", "选择离线包")}
+      </div>
+      <input type="file" data-update-file hidden accept=".zip,application/zip" aria-label="选择灯具守护更新 ZIP 文件">
+    </div>`;
+  }
+
+  _updateCall(op, extra={}) {
+    return this._call({type: DOMAIN+"/update", data:{op, ...extra}});
+  }
+
+  async _updateAction(op, file) {
+    if (this._updateBusy || !this.hass?.user?.is_admin) return;
+    const u = this._updateState || {};
+    const unsaved = Object.keys(this._setDraft).length > 0 ||
+      JSON.stringify(this._wins || []) !== JSON.stringify(this._settings?.repair_windows || []);
+    if (op === "install" && !await this._confirm({
+      title:"安装灯具守护 v"+u.latest+"？", okText:"确认安装",
+      body:"将备份当前集成并保留授权、配方和回路。安装完成后，由你选择何时重启 HA。"
+    })) return;
+    if (op === "restart" && !await this._confirm({
+      title:"现在重启 Home Assistant？", okText:"确认重启",
+      body:(unsaved ? "本页有未保存的修改，重启后将丢失。建议先取消并保存设置。" : "")+"重启期间全屋自动化会短暂停止，请确认现在可以中断服务。"
+    })) return;
+    const progress = text => { this._updateBusy=text; this._render(); };
+    this._updateError = "";
+    if (op !== "status") progress({
+      check:"正在检查最新版本…", upload:"正在读取离线包…", discard:"正在取消…",
+      install:u.offline ? "正在备份并安装…" : "正在下载、校验并安装，请稍候…", restart:"正在请求重启…"
+    }[op]);
+    const request = this._updateRequest = Symbol();
+    try {
+      let result;
+      if (op === "upload") {
+        if (!file?.size || file.size > 16*1024*1024) throw Error("请选择不超过 16 MB 的灯具守护更新 ZIP。");
+        const {ticket} = await this._updateCall("begin");
+        for (let offset=0; offset<file.size; offset+=196608) {
+          const bytes = new Uint8Array(await file.slice(offset, offset+196608).arrayBuffer());
+          let binary = "";
+          for (let i=0;i<bytes.length;i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
+          const reply = await this._updateCall("chunk", {ticket,offset,data:btoa(binary)});
+          if (reply.received !== offset+bytes.length) throw Error("文件传输中断，请重新选择。");
+          progress("正在传到本机 HA · "+Math.floor(reply.received*100/file.size)+"%");
+        }
+        progress("正在验证离线包…");
+        result = await this._updateCall("finish", {ticket});
+      } else {
+        const args = op==="install" ? {ticket:u.ticket,version:u.latest} :
+          op==="restart" ? {version:u.pending} : op==="discard" ? {ticket:u.ticket} : {};
+        result = await this._updateCall(op,args);
+      }
+      if (request === this._updateRequest) this._updateState=result;
+    } catch (err) {
+      if (request !== this._updateRequest) return;
+      this._updateError = err?.message || "更新服务暂时不可用，请刷新后重试。";
+      if (op !== "status") {
+        try { this._updateState = await this._updateCall("status"); }
+        catch { this._updateState = null; }
+      }
+    } finally {
+      if (request === this._updateRequest) {
+        this._updateBusy = "";
+        this._render();
+      }
+    }
+  }
+
+  _reloadPanel() {
+    try { window.parent.location.reload(); } catch { location.reload(); }
+  }
+
   _vSettings() {
     if (!this._settings) return this._skeleton();
     const s = { ...this._settings, ...this._setDraft };
@@ -1961,7 +2253,8 @@ class MeshGuardPanel extends HTMLElement {
       </div>`;
     return `
       <div class="card">
-        <h3>设备信息</h3>
+        <div class="mg-title"><h3>设备信息</h3><button class="btn tint sm" data-tab="poweron">灯具上电状态</button></div>
+        <div class="hint">灯具守护 v${PANEL_VERSION} · HA Core ${esc(this.hass?.config?.version||"—")}</div>
         <div class="kv-row">
           <span class="kl">设备ID</span>
           <span class="kval">${esc(s.device_fingerprint || "—")}</span>
@@ -1974,12 +2267,13 @@ class MeshGuardPanel extends HTMLElement {
         </div>
         <div class="hint">同一台设备删除并重装集成，设备ID不变，原授权码仍可激活。</div>
       </div>
+      ${this.hass?.user?.is_admin ? this._updateCard() : ""}
       <div class="card">
-        <h3>站点与告警</h3>
+        <div class="mg-title"><h3>站点与告警</h3><button class="btn tint sm" data-act="guide-open">新手引导</button></div>
         <label class="f-lb" style="margin-top:2px">站点名称</label>
         <input class="inp" type="text" data-k="set_site_name" data-set="site_name" value="${esc(s.site_name || "")}" placeholder="如：杭州·云栖小筑">
         <label class="f-lb">企业微信机器人 Webhook</label>
-        <input class="inp mono" type="url" data-k="set_hook" data-set="wework_webhook" value="${esc(s.wework_webhook || "")}" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…">
+        <input class="inp mono" type="password" autocomplete="off" data-k="set_hook" data-set="wework_webhook" value="${esc(s.wework_webhook || "")}" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…">
         <div class="hint">掉线排队、修复成功/失败都会推送到该群机器人；留空则不推送。</div>
         <label class="f-lb">智能机器人 BotID（可选）</label>
         <input class="inp mono" type="text" data-k="set_aibot_id" data-set="aibot_bot_id" value="${esc(s.aibot_bot_id || "")}" placeholder="智能机器人 BotID（API 模式-长连接）">
@@ -2007,8 +2301,7 @@ class MeshGuardPanel extends HTMLElement {
         ${tm("offline_confirm", "掉线确认时长", "持续离线超过该时长才判定掉线，防止抖动误报", "秒")}
         ${tm("power_off_wait", "断电保持时长", "修复时继电器断开后，等待该时长再复电", "秒")}
         ${tm("rejoin_window", "回网等待窗口", "复电后等待灯具重新入网的最长时间", "秒")}
-        ${tm("cut_observe_window", "断电观察窗口", "探测接线关系时断电后等待离线标记（米家离线标记延迟约 440 秒，须留足）", "秒")}
-        ${tm("max_retry", "最大重试次数", "单次掉线自动修复失败后的最大重试次数", "次")}
+        ${tm("max_retry", "最多尝试次数", "包含首次尝试", "次")}
         ${tm("cooldown", "修复冷却", "同一回路两次自动修复之间的最小间隔", "秒")}
       </div>
       <button class="btn block" data-act="saveset">保存设置</button>
@@ -2087,7 +2380,7 @@ class MeshGuardPanel extends HTMLElement {
           </div>
           <div class="reset-warn">
             <span style="color:var(--green)">${I.okc}</span>
-            <div class="wl"><b style="color:var(--green)">将保留</b>授权码、站点名称、企业微信 Webhook、开关/灯具配方库。</div>
+            <div class="wl"><b style="color:var(--green)">将保留</b>授权码、站点名称、企业微信 Webhook、配方库。</div>
           </div>
         </div>
         <label class="f-lb" style="margin-top:0">输入「还原」以确认</label>
@@ -2104,6 +2397,7 @@ class MeshGuardPanel extends HTMLElement {
       await this._call({ type: `${DOMAIN}/reset_all` });
       this._resetAsk = false; this._logs = null;
       this._circuits = null; this._devices = null; this._scanMeta = null; this._history = [];
+      this._circuitQuery = "";
       this._settings = null; this._wins = null; this._setDraft = {};
       this._doneCards = {}; this._dismissed = new Set(); this._tasksInit = false;
       this._profiles = null; this._lamps = null; this._lampSel = new Set();
@@ -2115,23 +2409,101 @@ class MeshGuardPanel extends HTMLElement {
   }
 
   /* ---------------- 回路向导 ---------------- */
-  _openWiz(circuit) {
+  _wizChoices() {
+    const w = this._wiz, lamps = w.step === 2;
+    const match = makeSearch(lamps ? w.lampQuery : w.switchQuery, lamps);
+    return (this._devices || []).filter(d =>
+      (lamps ? d.classification === "light" && d.light_entity :
+        ["wall_switch","actuator"].includes(d.classification) && d.buttons?.length)
+      && (!match || match(d)));
+  }
+
+  _wizResults() {
+    const w = this._wiz, lamps = w.step === 2, items = this._wizChoices();
+    const searching = !!(lamps ? w.lampQuery : w.switchQuery)?.trim();
+    if (!items.length) {
+      const what = lamps ? "灯具" : "开关";
+      return `<div class="mg-no-results" role="status">${searching
+        ? "没有匹配的"+what+"，试试更短的关键词"
+        : "没有可用的"+what+"，请在「设备识别」中检查分类"}</div>`;
+    }
+    const count = (searching ? "找到 " : "共 ") + items.length + (lamps ? " 盏灯" : " 台开关");
+    const summary = lamps || searching ? `<div class="mg-results">
+      <span class="hint" role="status">${count}</span>
+      ${lamps ? `<button class="flow-plain" data-act="wiz-all">全选可用</button>
+        <button class="flow-plain" data-act="wiz-none">${searching ? "取消匹配项" : "取消全选"}</button>` : ""}
+    </div>` : "";
+    return summary + this._wizRooms(items, lamps ? "wz2:" : "wz0:", d => {
+      const id = lamps ? d.light_entity : d.device_id;
+      const selected = lamps ? w.lights.includes(id) : w.device_id === id;
+      const owner = lamps && this._occupied(id);
+      const desc = lamps ? (owner ? "已归属 "+owner.name : id) : [d.model, d.buttons.length+" 个按键"].filter(Boolean).join(" · ");
+      return `<button class="pick${selected ? " on" : ""}" data-wpick="${lamps ? "light" : "dev"}"
+          data-v="${esc(id)}" aria-pressed="${selected}" ${owner && !selected ? "disabled" : ""}>
+        <span class="pic">${lamps ? I.bulb : d.classification === "actuator" ? I.plug : I.swt}</span>
+        <span class="pm"><span class="pt">${esc(d.name || id)}${d.online === false ? ' <span class="bd b-gray" style="font-size:10.5px;padding:2px 8px">离线</span>' : ""}</span>
+          <span class="pd${lamps ? "" : " mono"}">${esc(desc)}</span></span>
+        <span class="box">${I.check}</span>
+      </button>`;
+    });
+  }
+
+  _wizPicker() {
+    const w = this._wiz;
+    const field = w.step === 2
+      ? this._findField("lampQuery", "搜索灯具", "搜索灯名、房间或编号", w.lampQuery)
+      : this._findField("switchQuery", "搜索开关", "搜索开关、房间或型号", w.switchQuery);
+    return field + `<div data-find-results>${this._wizResults()}</div>`;
+  }
+
+  _wizFolds() {
+    const w = this._wiz;
+    if (!(w.step === 2 ? w.lampQuery : w.switchQuery)?.trim()) return this._collapsed;
+    return w.searchFolds ||= {};
+  }
+
+  _selectLights(all) {
+    const w = this._wiz;
+    const selected = new Set(w.lights);
+    if (!all && !w.lampQuery?.trim()) selected.clear();
+    else for (const d of this._wizChoices()) {
+      if (!all) selected.delete(d.light_entity);
+      else if (!this._occupied(d.light_entity)) selected.add(d.light_entity);
+    }
+    w.lights = [...selected];
+    for (const row of this.shadowRoot.querySelectorAll('[data-wpick="light"]')) {
+      const on = selected.has(row.dataset.v);
+      row.classList.toggle("on", on);
+      row.setAttribute("aria-pressed", String(on));
+      if (!on && this._occupied(row.dataset.v)) row.disabled = true;
+    }
+    this._wizAutoName();
+    this._wizCountSync();
+  }
+
+  _occupied(eid,relay=false){
+    return (this._circuits||[]).find(c=>c.id!==this._wiz?.id && (relay?c.relay_entity===eid:c.lights.includes(eid)));
+  }
+  _openWiz(circuit,bind=false) {
+    if(this._xiaomiMissing&&!circuit)return this._startGuide();
+    this.shadowRoot.querySelector(".toast")?.remove();
     this._wiz = circuit
-      ? { step: 0, id: circuit.id, device_id: circuit.device_id || "", button: circuit.button ?? null,
+      ? { step: bind?3:0, direct:bind, profile_id:circuit.profile_id||"", id: circuit.id, device_id: circuit.device_id || "", button: circuit.button ?? null,
           name: circuit.name || "", nameDirty: true, lights: [...(circuit.lights || [])], urgent: !!circuit.urgent }
       : { step: 0, id: null, device_id: "", button: null, name: "", nameDirty: false, lights: [], urgent: false };
     if (!this._devices && !this._scanning) this._scan(true);
+    else if(bind&&this._devices)this._refreshMatch();
     this._render();
   }
 
   _wizRooms(list, keyPfx, renderItem) {
-    const rooms = {};
+    const rooms = Object.create(null);
     for (const d of list) { const r = d.area_name || "未分配房间"; (rooms[r] = rooms[r] || []).push(d); }
     const names = Object.keys(rooms).sort((a, b) =>
       (a === "未分配房间") - (b === "未分配房间") || a.localeCompare(b, "zh-Hans-CN"));
     return names.map((r) => {
       const key = keyPfx + r;
-      const closed = !!this._collapsed[key];
+      const closed = !!this._wizFolds()[key];
       const items = rooms[r].slice().sort((a, b) =>
         (a.online === false) - (b.online === false) ||
         String(a.name).localeCompare(String(b.name), "zh-Hans-CN"));
@@ -2149,98 +2521,97 @@ class MeshGuardPanel extends HTMLElement {
     const lamps = w.lights.map((le) => (this._devices || []).find((d) => d.light_entity === le)).filter(Boolean);
     if (!dev || w.button === null || !lamps.length) return;
     const room = (x) => (x && x.area_name && x.area_name !== "未分配房间") ? x.area_name : "";
-    const sRoom = room(dev), lRoom = room(lamps[0]);
-    const same = sRoom && sRoom === lRoom;
-    const sPart = `${same ? "" : (sRoom ? sRoom + "·" : "")}${dev.name}·按键${w.button}`;
-    const lNames = lamps.length === 1 ? lamps[0].name : `${lamps[0].name} 等${lamps.length}个`;
-    w.name = `${sPart} → 控制 ${lRoom ? lRoom + "·" : ""}${lNames}`;
+    const area = room(lamps[0]);
+    const label = lamps[0].name;
+    const prefix = area && !label.startsWith(area) ? area+" · " : "";
+    w.name = prefix + label + (lamps.length>1 ? " 等 "+lamps.length+" 盏" : "");
   }
 
   _wizardSheet() {
     return `<div class="sheet">
-      <button class="mask" data-act="wiz-close" aria-label="关闭"></button>
-      <div class="sbox"><div class="grabber"></div>
-        <div id="wizbody">${this._wizBodyHTML()}</div>
+      <button class="mask" data-act="wiz-close" aria-label="关闭" ${this._wiz.saving?"disabled":""}></button>
+      <div class="sbox flow flow-wide${[0,2].includes(this._wiz.step) ? " mg-choosing" : ""}" id="wizbody" role="dialog" aria-modal="true" aria-labelledby="wiz-heading">
+        ${this._wizBodyHTML()}
       </div></div>`;
   }
 
-  _renderWizBody() {
-    // 弹层内部局部重绘：步骤切换/房间折叠时只重渲染向导内容，不碰整页
-    const el = this.shadowRoot.querySelector("#wizbody");
-    if (el) el.innerHTML = this._wizBodyHTML();
+  _renderWizBody() {this._render()}
+
+  async _refreshMatch(){
+    const w=this._wiz;
+    if(!w||w.step!==3)return;
+    const d=this._devices?.find(d=>d.device_id===w.device_id);
+    const b=d?.buttons.find(b=>b.index===w.button);
+    const token=w.matchToken=Symbol();
+    w.matching=true;w.matchError="";this._render();
+    try{
+      if(!b)throw new Error("找不到此按键，请重新扫描开关");
+      const best=await this._match(d,b,w.profile_id);
+      if(w.matchToken!==token)return;
+      if(best&&w.tried?.includes(best.id)){w.recommendation=null;return}
+      w.recommendation=best;
+      if(w.profile_id&&(!best?.verified||best.id!==w.profile_id)){
+        w.matchError="原配方需要重新验证";
+      }else if(!w.id&&!w.detached&&best?.verified)w.profile_id=best.id;
+    }catch(e){
+      if(w.matchToken===token){w.recommendation=null;w.matchError=e.message||String(e)}
+    }finally{
+      if(this._wiz===w&&w.matchToken===token){w.matching=false;this._render()}
+    }
+  }
+
+  _recipeChoices(dev,btn) {
+    const w=this._wiz,p=w.recommendation;
+    if(w.matching)return '<div class="mg-row" role="status">正在匹配配方…</div>';
+    const enabled=w.profile_id&&p?.verified&&p.id===w.profile_id;
+    const use=p?.verified&&!enabled&&!w.profile_id;
+    return `${w.matchError?`<div class="notice warn">${esc(w.matchError)} <button class="btn sm gray" data-act="match-retry">重试</button></div>`:""}
+      ${btn?`<div class="mg-match">
+        ${p?`<div><small>${enabled?"已验证 · 自动修复":"已自动匹配"}</small><b>${esc(p.alias)}</b></div>
+        ${use?'<button class="btn tint" data-act="apply-match">使用</button>':""}
+        <button class="btn" data-act="reuse">测试</button>`:
+        `<div><small>自动修复</small><b>学习这个按键</b></div>
+        <button class="btn" data-act="learn-open">现场学习</button>`}
+      </div>`:""}
+      ${w.profile_id?`<button class="btn sm gray" style="margin-top:8px" data-act="unbind">解除绑定</button>`:""}`;
   }
 
   _wizBodyHTML() {
     const w = this._wiz;
     const devs = this._devices;
-    const switches = (devs || []).filter((d) => ["wall_switch", "actuator"].includes(d.classification) && (d.buttons || []).length);
     const dev = (devs || []).find((d) => d.device_id === w.device_id);
-    const lamps = (devs || []).filter((d) => d.classification === "light" && d.light_entity)
-      .slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "zh-Hans-CN"));
-    const sub = [
-      "选择控制这组灯具供电的开关设备",
-      "选择开关上对应的按键（继电器）",
-      "勾选挂在这个按键下的灯具（可多选）",
-      "起个名字，保存后请现场「验证通断」",
-    ][w.step];
-    const stepsBar = `<div class="steps">${WIZ_STEPS.map((lb, i) => `
-      ${i ? '<span class="bar"></span>' : ""}
-      <span class="stp${i === w.step ? " cur" : ""}${i < w.step ? " done" : ""}">
-        <span class="n">${i < w.step ? I.check : i + 1}</span><span class="slbl">${lb}</span>
-      </span>`).join("")}</div>`;
-
+    const sub=["选择供电开关","选择对应的按键","选择这一路的灯具","确认回路信息"][w.step];
+    const detail=["选择实际给这组灯供电的开关。",esc(dev?.name)+" · 只选接了灯具的按键。",
+      esc(dev?.name)+" · 第 "+w.button+" 键 · 可多选，已分配的灯具不可选。",""][w.step];
     let body = "";
     if (w.step === 0) {
       if (!devs) {
         body = `<div class="empty" style="padding:24px 12px"><div class="eic"><span class="spin" style="width:24px;height:24px"></span></div>
           <p style="margin-bottom:12px">正在加载设备列表…若尚未扫描过，请先扫描。</p>
           <button class="btn tint" data-act="wiz-scan">${I.search} 立即扫描</button></div>`;
-      } else if (!switches.length) {
-        body = `<div class="empty" style="padding:24px 12px"><div class="eic">${I.swt}</div>
-          <h4>没有可用的开关设备</h4><p style="margin-bottom:0">请先在「设备识别」中确认墙开/执行器的分类。</p></div>`;
-      } else {
-        body = this._wizRooms(switches, "wz0:", (d) => `<button class="pick${w.device_id === d.device_id ? " on" : ""}" data-wpick="dev" data-v="${esc(d.device_id)}">
-            <span class="pic">${d.classification === "actuator" ? I.plug : I.swt}</span>
-            <span class="pm"><span class="pt">${esc(d.name)}${d.online === false ? ' <span class="bd b-gray" style="font-size:10.5px;padding:2px 8px">离线</span>' : ""}</span>
-              <span class="pd mono">${esc(d.model)} · ${(d.buttons || []).length} 个按键</span></span>
-            <span class="box">${I.check}</span>
-          </button>`);
-      }
+      } else body = this._wizPicker();
     } else if (w.step === 1) {
       body = (dev && (dev.buttons || []).length ? dev.buttons.map((b) => `
-          <button class="pick${w.button === b.index ? " on" : ""}" data-wpick="btn" data-v="${b.index}">
+          <button class="pick${w.button === b.index ? " on" : ""}" data-wpick="btn" data-v="${b.index}" ${this._occupied(b.relay,true)?"disabled":""}>
             <span class="pic">${I.bolt}</span>
             <span class="pm"><span class="pt">按键 ${b.index} · ${esc(b.label || "")}</span>
-              <span class="pd mono">${esc(b.relay)}${b.mode_entity ? " · 支持模式切换" : ""}</span></span>
+              <span class="pd mono">${this._occupied(b.relay,true)?"已用于 "+esc(this._occupied(b.relay,true).name):"可选 · "+esc(b.relay)}</span></span>
             <span class="box">${I.check}</span>
           </button>`).join("")
         : `<div class="empty" style="padding:24px 12px"><p style="margin:0">该开关没有可用的按键信息</p></div>`);
     } else if (w.step === 2) {
-      body = `
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-          <span data-wcount style="font-size:13px;color:var(--text2);font-weight:600">已选 ${w.lights.length} 个</span>
-          <span style="margin-left:auto"></span>
-          <button class="btn gray sm" data-act="wiz-all">全选</button>
-          <button class="btn gray sm" data-act="wiz-none">清空</button>
-        </div>
-        ${lamps.length ? this._wizRooms(lamps, "wz2:", (l) => `
-          <button class="pick${w.lights.includes(l.light_entity) ? " on" : ""}" data-wpick="light" data-v="${esc(l.light_entity)}">
-            <span class="pic">${I.bulb}</span>
-            <span class="pm"><span class="pt">${esc(l.name)}${l.online === false ? ' <span class="bd b-gray" style="font-size:10.5px;padding:2px 8px">离线</span>' : ""}</span><span class="pd mono">${esc(l.light_entity)}</span></span>
-            <span class="box">${I.check}</span>
-          </button>`)
-        : `<div class="empty" style="padding:24px 12px"><p style="margin:0">暂无灯具，请先在「设备识别」扫描并确认灯具分类</p></div>`}`;
+      body = this._wizPicker();
     } else {
       const btn = dev && (dev.buttons || []).find((b) => b.index === w.button);
       body = `
-        <label class="f-lb" style="margin-top:0">回路名称</label>
+        <label class="f-lb" style="margin-top:15px">回路名称</label>
         <input class="inp" type="text" data-k="wizname" value="${esc(w.name)}" placeholder="如：玄关射灯回路">
-        <div class="hint" style="margin-top:6px">名称已按「开关·按键 → 灯具」自动预填，可手动修改。</div>
-        <div class="setrow" style="margin-top:14px">
-          <div class="st"><b>随时修复（例外）</b><span>开启后此回路掉线立即修复，不等待时间窗</span></div>
+        ${this._recipeChoices(dev,btn)}
+        ${w.profile_id?`<div class="setrow" style="margin-top:14px">
+          <div class="st"><b>允许随时修复</b><span>开启后此回路掉线立即修复，不等待时间窗</span></div>
           <label class="sw"><input type="checkbox" data-k="wizurgent" ${w.urgent ? "checked" : ""}><i></i></label>
-        </div>
-        <div class="card" style="background:var(--card2);box-shadow:none;margin:14px 0 0;padding:14px 16px">
+        </div>`:""}
+        <div class="card flow-review">
           <div class="li" style="padding:6px 0"><div class="main"><div class="ds">供电开关</div><div class="tt">${esc(dev ? dev.name : "-")}</div></div></div>
           <div class="li" style="padding:6px 0"><div class="main"><div class="ds">按键</div><div class="tt">${btn ? `按键 ${btn.index} · ${esc(btn.label || "")}` : "-"}</div></div></div>
           <div class="li" style="padding:6px 0"><div class="main"><div class="ds">灯具（${w.lights.length}）</div>
@@ -2249,29 +2620,44 @@ class MeshGuardPanel extends HTMLElement {
         </div>`;
     }
 
-    return `<h2>${w.id ? "编辑回路" : "新建回路"}</h2>
-      <div class="sheet-sub">${sub}</div>
-      ${stepsBar}
-      <div style="min-height:120px">${body}</div>
-      <div class="ft-btns">
-        ${w.step ? `<button class="btn gray" data-act="wiz-prev">上一步</button>` : `<button class="btn gray" data-act="wiz-close">取消</button>`}
-        ${w.step < 3 ? `<button class="btn" data-act="wiz-next">下一步</button>` : `<button class="btn" data-act="wiz-save">${I.check} ${w.id ? "保存修改" : "保存回路"}</button>`}
-      </div>`;
+    const back=`data-act="${w.step&&!w.direct?"wiz-prev":"wiz-close"}" ${w.saving?"disabled":""}`;
+    const next=["下一步，选按键","下一步，选灯具","核对回路"][w.step];
+    return `${this._flowHeader(w.id?"编辑回路":"新建回路",w.step+1,4,back)}
+      <div class="flow-main">
+        <h2 id="wiz-heading" tabindex="-1">${sub}</h2>
+        ${detail?`<div class="flow-device">${detail}</div>`:""}
+        ${body}
+      </div>
+      <div class="flow-footer"><div class="flow-actions">
+        ${w.step===0?`<span class="hint mg-selected" data-wselected aria-live="polite" ${dev ? "" : "hidden"}>${dev ? "已选 "+esc(dev.name) : ""}</span>`:""}
+        ${w.step===2?`<span data-wcount class="hint" style="align-self:center;min-width:32%" aria-live="polite">已选 ${w.lights.length} 盏</span>`:""}
+        ${w.step<3?`<button class="btn" data-act="wiz-next">${next}</button>`:`<button class="btn" data-act="wiz-save" ${w.matching||w.saving||w.profile_id&&w.matchError?"disabled":""}>${I.check} ${w.saving?"保存中…":w.id?"保存修改":w.profile_id?"保存回路":"先保存回路"}</button>`}
+      </div></div>`;
   }
 
   _wizPick(t) {
     // 纯 DOM 局部更新：只切换行高亮与计数文本，零整页重绘
     const w = this._wiz, kind = t.dataset.wpick, v = t.dataset.v;
     if (kind === "dev") {
-      w.device_id = v; w.button = null;
-      this.shadowRoot.querySelectorAll('[data-wpick="dev"]').forEach((n) => n.classList.toggle("on", n === t));
+      if(w.device_id!==v){Object.assign(w,{device_id:v,button:null,profile_id:"",matchToken:null,tried:[],detached:false})}
+      this.shadowRoot.querySelectorAll('[data-wpick="dev"]').forEach(n => {
+        n.classList.toggle("on", n === t);
+        n.setAttribute("aria-pressed", String(n === t));
+      });
+      const selected = this.shadowRoot.querySelector("[data-wselected]");
+      selected.hidden = false;
+      selected.textContent = "已选 " + this._devices.find(d => d.device_id === v).name;
     } else if (kind === "btn") {
+      if(w.button!==Number(v))Object.assign(w,{profile_id:"",matchToken:null,tried:[],detached:false});
       w.button = Number(v);
       this.shadowRoot.querySelectorAll('[data-wpick="btn"]').forEach((n) => n.classList.toggle("on", n === t));
     } else if (kind === "light") {
       const i = w.lights.indexOf(v);
+      if(i<0&&this._occupied(v))return;
       if (i >= 0) w.lights.splice(i, 1); else w.lights.push(v);
       t.classList.toggle("on", i < 0);
+      t.setAttribute("aria-pressed", String(i < 0));
+      if(i>=0&&this._occupied(v))t.disabled=true;
       this._wizCountSync();
     }
     this._wizAutoName();
@@ -2281,7 +2667,7 @@ class MeshGuardPanel extends HTMLElement {
 
   _wizCountSync() {
     const cnt = this.shadowRoot.querySelector("[data-wcount]");
-    if (cnt) cnt.textContent = `已选 ${this._wiz.lights.length} 个`;
+    if (cnt) cnt.textContent = `已选 ${this._wiz.lights.length} 盏`;
   }
 
   _wizNext() {
@@ -2291,6 +2677,7 @@ class MeshGuardPanel extends HTMLElement {
     if (w.step === 2 && !w.lights.length) return this._toastMsg("请至少勾选一个灯具", "err");
     this._wizAutoName();
     w.step += 1;
+    if(w.step===3)return this._refreshMatch();
     this._renderWizBody();
   }
 
@@ -2303,14 +2690,21 @@ class MeshGuardPanel extends HTMLElement {
     const circuit = {
       name: w.name, device_id: w.device_id, switch_model: dev ? dev.model : "",
       button: w.button, relay_entity: btn ? btn.relay : "", mode_entity: btn ? (btn.mode_entity || null) : null,
-      lights: w.lights, urgent: w.urgent,
+      lights: w.lights, urgent: w.urgent, profile_id:w.profile_id||null,
     };
+    if(!btn)return this._toastMsg("请选择可用按键","err");
+    if(w.matching||this._learn)return;
+    if(w.profile_id && (!w.recommendation?.verified||w.recommendation.id!==w.profile_id))
+      return this._toastMsg("请完成听声验证再保存回路","err");
+    if(w.saving)return;
+    w.saving=true;this._render();
     if (w.id) circuit.id = w.id;
     try {
-      await this._call({ type: `${DOMAIN}/save_circuit`, circuit });
+      await this._call({ type: `${DOMAIN}/save_circuit`, circuit }).finally(()=>{w.saving=false});
       this._wiz = null;
+      this._circuitQuery = "";
       await this._loadCircuits();
-      this._toastMsg(w.id ? "回路已更新" : "回路已保存，建议立即「验证通断」", "ok");
+      this._toastMsg(w.profile_id?"已保存，自动修复已启用":"回路已保存","ok");
     } catch (e) { this._toastMsg("保存失败：" + (e.message || e), "err"); }
     this._render();
   }
@@ -2353,7 +2747,7 @@ class MeshGuardPanel extends HTMLElement {
   /* ================= 事件 ================= */
   _onClick(e) {
     const t = e.target.closest("[data-tab],[data-act],[data-cls-dev],[data-pmode],[data-wpick],[data-filter],[data-gu],[data-lamp-sel],[data-profmethod]");
-    if (!t || !this.shadowRoot.contains(t)) return;
+    if (!t || t.disabled || !this.shadowRoot.contains(t)) return;
     if (t.dataset.tab) return this._setTab(t.dataset.tab);
     if (t.dataset.clsDev) return this._setClass(t.dataset.clsDev, t.dataset.clsVal);
     if (t.dataset.pmode) { this._pmode = t.dataset.pmode; return this._render(); }
@@ -2374,17 +2768,23 @@ class MeshGuardPanel extends HTMLElement {
 
     const act = t.dataset.act, id = t.dataset.id;
     const A = {
+      "reload-profiles":()=>this._loadProfiles(),
+      "retry-connect":()=>this._refreshAll(),
       "scan": () => this._scan(),
       "fold": () => {
+        if (id.startsWith("wz")) {
+          const folds = this._wizFolds();
+          folds[id] = !folds[id];
+          return this._renderWizBody();
+        }
         this._collapsed[id] = !this._collapsed[id];
-        // 折叠只做局部更新，不整页重绘
-        if (id.startsWith("wz")) return this._renderWizBody();
         if (id.startsWith("rm:")) { const w = this.shadowRoot.querySelector("#devwrap"); if (w) w.innerHTML = this._devGroups(); return; }
         if (id.startsWith("po:")) { const w = this.shadowRoot.querySelector("#powrap"); if (w) w.innerHTML = this._lampGroups(); return; }
         if (id === "dash-ckts") { const w = this.shadowRoot.querySelector("#cktwrap"); if (w) w.innerHTML = this._cktSection(); return; }
         this._render();
       },
       "goto-circuits": () => this._setTab("circuits"),
+      "clear-find": () => this._clearFind(t.closest(".mg-find").querySelector("input")),
       "new": () => this._openWiz(),
       "edit": () => { const c = (this._circuits || []).find((x) => x.id === id); if (c) this._openWiz(c); },
       "wiz-close": () => { this._wiz = null; this._render(); },
@@ -2392,23 +2792,12 @@ class MeshGuardPanel extends HTMLElement {
       "wiz-next": () => this._wizNext(),
       "wiz-save": () => this._saveCircuit(),
       "wiz-scan": () => this._scan(),
-      "wiz-all": () => {
-        this._wiz.lights = (this._devices || []).filter((d) => d.classification === "light" && d.light_entity).map((d) => d.light_entity);
-        this._wizAutoName();
-        this.shadowRoot.querySelectorAll('[data-wpick="light"]').forEach((n) => n.classList.add("on"));
-        this._wizCountSync();
-      },
-      "wiz-none": () => {
-        this._wiz.lights = [];
-        this._wizAutoName();
-        this.shadowRoot.querySelectorAll('[data-wpick="light"]').forEach((n) => n.classList.remove("on"));
-        this._wizCountSync();
-      },
+      "wiz-all": () => this._selectLights(true),
+      "wiz-none": () => this._selectLights(false),
       "repair": () => this._repair(id),
       "repair-cancel": () => this._repairCancel(id),
-      "verify": () => this._verify(id),
-      "probe": () => this._probe(id),
-      "task-stop": async () => {
+      "bind": () => {const c=this._circuits.find(x=>x.id===id);if(c)this._openWiz(c,true)},
+            "task-stop": async () => {
         const ok = await this._confirm({ title: "停止该任务？", body: "停止后开关的继电器与模式将由后端自动恢复。", okText: "停止任务", danger: true });
         if (!ok) return;
         try {
@@ -2421,6 +2810,12 @@ class MeshGuardPanel extends HTMLElement {
       "clsmgr-open": () => { this._clsMgr = true; this._render(); },
       "clsmgr-close": () => { this._clsMgr = false; this._render(); },
       "logs-reload": () => this._logsLoad(),
+      "update-check": () => this._updateAction("check"),
+      "update-file": () => t.closest(".mg-update").querySelector("[data-update-file]").click(),
+      "update-install": () => this._updateAction("install"),
+      "update-restart": () => this._updateAction("restart"),
+      "update-discard": () => this._updateAction("discard"),
+      "update-reload": () => this._reloadPanel(),
       "logs-download": () => this._logsDownload(),
       "logs-clear": () => this._logsClear(),
       "cls-add": () => {
@@ -2438,47 +2833,22 @@ class MeshGuardPanel extends HTMLElement {
         if (!ok) return;
         return this._saveCustomClasses(this._customClasses.filter((c) => c.key !== id), "分类已删除");
       },
-      "prof-new": () => this._openProf(t.dataset.scope, null),
-      "prof-edit": () => this._openProf(t.dataset.scope, id),
-      "prof-close": () => { this._prof = null; this._render(); },
-      "prof-save": () => this._saveProf(),
-      "prof-test": () => this._openTest(id),
+      "rename-recipe": () => this._manageRecipe("rename",id),
+      "delete-recipe": () => this._manageRecipe("delete",id),
+      "prof-save": () => this._manageRecipe("commit",this._prof.id),
+      "prof-close": () => { this._prof=null;this._render(); },
       "learn-open": () => this._openLearn(),
-      "learn-close": () => { this._learn = null; this._render(); },
-      "learn-prev": () => {
-        const L = this._learn;
-        if (L.phase === "done" || L.phase === "failed") { this._learn = null; this._render(); return; }
-        if (L.step === 4) { L.step = 3; L.phase = ""; }
-        else if (L.step === 3) { L.step = 1; L.phase = ""; L.diff1 = null; }
-        else if (L.step === 2) { L.step = 1; L.phase = ""; }
-        else if (L.step === 1) { L.step = 0; }
-        this._render();
-      },
-      "learn-dev": () => this._learnPickDevice(id),
-      "learn-btn": () => this._learnPickButton(id),
-      "learn-next": () => { this._learn.step = 1; this._render(); },
-      "learn-shot1": () => this._learnShotWireless(),
-      "learn-shot2": () => this._learnDiff(),
-      "learn-test": () => { this._learn.step = 4; this._learn.phase = "confirm"; this._render(); },
-      "learn-exec": () => this._learnExec(),
-      "learn-heard": () => this._learnHeard(t.dataset.v),
-      "learn-save": () => this._learnSave(),
-      "test-close": () => { this._test = null; this._render(); },
-      "test-dev": () => this._testPickDevice(id),
-      "test-btn": () => this._testPickButton(id),
-      "test-confirm": () => { this._test.phase = "confirm"; this._render(); },
-      "test-exec": () => this._testExec(),
-      "test-heard": () => this._testHeard(t.dataset.v),
-      "test-learn": () => this._testToLearn(),
-      "prof-del": async () => {
-        const ok = await this._confirm({ title: `删除配方「${id}」？`, body: "同型号开关的回路将回退为「未探型」。", okText: "删除", danger: true });
-        if (!ok) return;
-        try {
-          await this._call({ type: `${DOMAIN}/profile_delete`, scope: t.dataset.scope, model: id });
-          await this._loadProfiles();
-          this._toastMsg("配方已删除", "ok");
-        } catch (e2) { this._toastMsg("删除失败：" + (e2.message || e2), "err"); }
-        this._render();
+      "reuse": () => this._openLearn(true),
+      "lesson": () => this._lesson(id),
+      "match-retry":()=>this._refreshMatch(),
+      "apply-match":()=>{const w=this._wiz;if(w?.recommendation?.verified){w.profile_id=w.recommendation.id;w.detached=false;this._render()}},
+      "unbind":()=>{Object.assign(this._wiz,{profile_id:"",detached:true,matchError:""});this._render()},
+      "learn-dev": () => {this._learn.deviceId=id;this._learn.button=null;this._render()},
+      "learn-btn": () => {this._learn.button=Number(id);this._render()},
+      "ack": async () => {
+        if(!await this._confirm({title:"确认已人工恢复？",body:"请检查该路供电和原模式，确认后系统将再次回读。",okText:"核对状态"}))return;
+        try{await this._work({op:"ack",relay:id});await this._loadStatus();this._render()}
+        catch(e){this._toastMsg(e.message||String(e),"err")}
       },
       "del": () => this._delCircuit(id),
       "clearhist": async () => {
@@ -2500,6 +2870,8 @@ class MeshGuardPanel extends HTMLElement {
       "lamps-reload": () => this._loadLamps(),
       "addwin": () => { this._wins = [...(this._wins || []), "13:00-14:00"]; this._render(); },
       "delwin": () => { this._wins = (this._wins || []).filter((_, i) => i !== Number(id)); this._render(); },
+      "guide-open":()=>this._startGuide(),
+      "guide":()=>this._guideAction(id),
       "saveset": () => this._saveSettings(),
       "cf-ok": () => this._cfDone(true),
       "cf-cancel": () => this._cfDone(false),
@@ -2530,9 +2902,52 @@ class MeshGuardPanel extends HTMLElement {
     } catch (_) { return false; }
   }
 
+  _clearFind(input) {
+    input.value = "";
+    input.focus({preventScroll:true});
+    this._updateFind(input);
+  }
+
+  _updateFind(input) {
+    // 只替换结果，保持输入法、光标和对话框位置不变。
+    const key = input.dataset.k, value = input.value;
+    const field = input.closest(".mg-find");
+    const results = field.parentElement.querySelector("[data-find-results]");
+    if (key === "circuitQuery") {
+      if (this._circuitQuery === value) return;
+      this._circuitQuery = value;
+      results.innerHTML = this._circuitResults();
+    } else {
+      const w = this._wiz;
+      if (!w || (w[key] || "") === value) return;
+      w[key] = value;
+      w.searchFolds = {};
+      const box = field.closest(".flow-main");
+      // 筛选长列表时，首条匹配项应紧跟搜索框，不让整页跳回顶部。
+      if (box.scrollTop > 0) {
+        const heading = field.previousElementSibling;
+        const top = heading.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
+        if (top < 0) box.scrollTop += top + 10;
+      }
+      results.innerHTML = this._wizResults();
+    }
+    // 下次 HA 推送时按当前搜索条件同步，不复用输入前的缓存。
+    field.closest("#mg-wiz, .view")._markup = null;
+  }
+
   _onInput(e) {
     const t = e.target;
     if (!t.dataset) return;
+    if (t.matches(".mg-find input")) {
+      if (!e.isComposing) this._updateFind(t);
+      return;
+    }
+    if(t.dataset.k==="guideUrl"&&this._guide){
+      this._guide.url=t.value;
+      if(this._guide.sent||this._guide.error){this._guide.sent=false;this._guide.error="";this._render()}
+      return;
+    }
+    if(t.dataset.k==="recipeName" && this._learn){this._learn.alias=t.value;return;}
     if (t.dataset.k === "search") {
       this._search = t.value;
       const w = this.shadowRoot.querySelector("#devwrap");
@@ -2563,6 +2978,13 @@ class MeshGuardPanel extends HTMLElement {
   _onChange(e) {
     const t = e.target;
     if (!t.dataset) return;
+
+    if (t.hasAttribute("data-update-file")) {
+      const file = t.files?.[0];
+      t.value = "";
+      if (file) this._updateAction("upload", file);
+      return;
+    }
     if (t.dataset.urgent !== undefined) return this._toggleUrgent(t.dataset.urgent, t.checked);
     if (t.dataset.win !== undefined) {
       const i = Number(t.dataset.win);
@@ -2587,7 +3009,7 @@ class MeshGuardPanel extends HTMLElement {
       if (val !== "auto") d.classification = val;
       // 仅局部刷新该设备卡的分类胶囊高亮，不整页重绘
       const cur = d.manual ? d.classification : "auto";
-      this.shadowRoot.querySelectorAll(`[data-cls-dev="${CSS.escape(devId)}"]`).forEach((n) => {
+      this.shadowRoot.querySelectorAll(`[data-cls-dev="${window.CSS.escape(devId)}"]`).forEach((n) => {
         n.classList.toggle("on", n.dataset.clsVal === cur && cur !== "auto");
         n.classList.toggle("on-auto", cur === "auto" && n.dataset.clsVal === "auto");
       });
@@ -2612,7 +3034,7 @@ class MeshGuardPanel extends HTMLElement {
     if (!c) return;
     const ok = await this._confirm({
       title: `取消修复「${c.name}」？`,
-      body: "取消后继电器会兜底复电、模式还原，该回路恢复为正常状态，可自行手动操作。",
+      body: "系统将尝试恢复供电和原模式。结束后请核对回路状态。",
       okText: "取消修复", danger: true,
     });
     if (!ok) return;
@@ -2629,14 +3051,15 @@ class MeshGuardPanel extends HTMLElement {
     if (!c) return;
     const ok = await this._confirm({
       title: `立即修复「${c.name}」？`,
-      body: "对应灯具将短暂断电约 5 秒后自动复电，全程约 1 分钟，期间请勿手动操作开关。",
+      body: "将按本回路配方短暂断电、复电并等待灯具上线，期间请勿手动操作开关。",
       okText: "立即修复", danger: true,
     });
     if (!ok) return;
     this._toastMsg("修复执行中，请稍候…");
     try {
       const r = await this._call({ type: `${DOMAIN}/repair_now`, circuit_id: id });
-      if (r.result) this._log = r.result;
+      if (r.result?.status==="cancelled")this._toastMsg("已停止修复");
+      else if (r.result) this._log = r.result;
       else this._toastMsg("正在修复或处于冷却期，未重复执行");
     } catch (e) { this._toastMsg("修复失败：" + (e.message || e), "err"); }
     await this._loadStatus();
@@ -2644,31 +3067,6 @@ class MeshGuardPanel extends HTMLElement {
   }
 
   /* ---------------- 长任务：验证通断 / 自动探型（后台运行） ---------------- */
-  async _startTask(kind, id) {
-    const c = (this._circuits || []).find((x) => x.id === id);
-    if (!c) return;
-    if (this._runningTask(id)) return this._toastMsg("该回路已有任务在运行", "err");
-    const mins = Math.round((this._settings?.cut_observe_window || 540) / 60);
-    const isV = kind === "verify";
-    const ok = await this._confirm({
-      title: `${isV ? "验证" : "自动探型"}「${c.name}」？`,
-      body: isV
-        ? `将断电并轮询观察灯具是否失联（米家离线标记有延迟，最长约 ${mins} 分钟），随后自动复电。任务在后台运行，可随时停止。`
-        : `将依次尝试「直断法」与「模式切换法」，以灯具失联做裁判，每步最长约 ${mins} 分钟。任务在后台运行，可随时停止。`,
-      okText: isV ? "开始验证" : "开始探型",
-    });
-    if (!ok) return;
-    try {
-      const r = await this._call({ type: `${DOMAIN}/${isV ? "verify_circuit" : "probe_circuit"}`, circuit_id: id });
-      this._upsertTask(r.task);
-      this._toastMsg(isV ? "验证任务已启动" : "探型任务已启动", "ok");
-      delete this._doneCards[id];
-    } catch (e) { this._toastMsg("启动失败：" + (e.message || e), "err"); }
-    this._render();
-  }
-  _verify(id) { return this._startTask("verify", id); }
-  _probe(id) { return this._startTask("probe", id); }
-
   async _delCircuit(id) {
     const c = (this._circuits || []).find((x) => x.id === id);
     if (!c) return;
@@ -2756,4 +3154,4 @@ class MeshGuardPanel extends HTMLElement {
   }
 }
 
-customElements.define("mesh-guard-panel", MeshGuardPanel);
+if(!customElements.get("mesh-guard-panel")) customElements.define("mesh-guard-panel", MeshGuardPanel);

@@ -24,9 +24,14 @@
       "init": {
         "data": {
           "site_name": "站点名称",
-          "wework_webhook": "企业微信机器人 Webhook"
-        }
+          "wework_webhook": "企业微信机器人 Webhook",
+          "activation_code": "补填或更换授权码（选填）"
+        },
+        "description": "本机识别码 **{fingerprint}**。已激活请留空。如授权缺失，请补填原授权码并重新加载集成。识别码变化请联系安装商。"
       }
+    },
+    "error": {
+      "invalid_code": "授权码无效或不属于本机，请核对后重新输入（注意识别码不要抄错）"
     }
   },
   "issues": {
